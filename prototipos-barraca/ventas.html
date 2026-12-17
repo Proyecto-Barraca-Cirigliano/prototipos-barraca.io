@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ventas · Barraca Cirigliano · Prototipo ACT25</title>
+  <style>
+    /* Identidad adaptada de PaginaInicio.css, ConsultaProductos.css y Movimientos.css. */
+    :root { font-family: Arial, Helvetica, sans-serif; color: #1c3440; background: #f5f7f9; font-size: 14px; --verde: #087f78; --borde: #dce5eb; --muted: #526b7a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 360px; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button, input, select { min-height: 42px; border-radius: 6px; }
+    button { padding: 10px 16px; border: 1px solid var(--borde); background: #fff; color: #1c3440; }
+    button:hover:not(:disabled) { background: #f0f8f6; border-color: var(--verde); }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #eebd50; outline-offset: 3px; }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid #b8c6ce; background: white; color: inherit; }
+    input[aria-invalid="true"] { border-color: #b42318; background: #fffafa; }
+    input[type="radio"] { width: 18px; height: 18px; min-height: 0; accent-color: var(--verde); margin: 0; }
+    .primary { background: var(--verde); border-color: var(--verde); color: white; font-weight: 600; }
+    .primary:hover:not(:disabled) { background: #066b65; color: white; }
+    .danger { color: #a52a22; }
+    .danger-fill { background: #b42318; color: white; border-color: #b42318; }
+    .danger-fill:hover:not(:disabled) { background: #912018; color: white; border-color: #912018; }
+    h1 { font-size: 26px; margin: 0 0 10px; }
+    h2 { font-size: 20px; margin: 0; }
+    h3 { font-size: 16px; margin: 0; }
+    p { line-height: 1.5; }
+    .muted, .help { color: var(--muted); }
+    .help { font-size: 12px; line-height: 1.5; }
+    .eyebrow { color: var(--verde); font-size: 12px; letter-spacing: .035em; text-transform: uppercase; margin: 0 0 20px; }
+    .sidebar { position: fixed; inset: 0 auto 0 0; width: 208px; padding: 26px 16px; background: #1b313d; color: white; display: flex; flex-direction: column; overflow-y: auto; }
+    .brand { padding: 0 8px; }
+    .brand img { width: 168px; height: 78px; object-fit: contain; filter: brightness(0) invert(1); }
+    .brand p { font-size: 12px; color: #d2dee3; margin: 14px 0 0; }
+    .menu { display: grid; gap: 8px; margin-top: 30px; }
+    .menu span, .menu button { padding: 12px; border: 0; border-radius: 6px; text-align: left; font-size: 13px; color: #c5d2d9; }
+    .menu button { background: var(--verde); color: white; }
+    .menu button:hover { background: #066b65; }
+    .sidebar footer { margin-top: auto; padding: 30px 8px 0; font-size: 11px; color: #c5d2d9; display: grid; gap: 18px; }
+    .shell { margin-left: 208px; }
+    .header { min-height: 72px; background: white; border-bottom: 1px solid var(--borde); padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .user { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--muted); }
+    .avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: #e7f4f1; color: var(--verde); }
+    .prototype { font-size: 11px; color: #526b7a; padding: 5px 9px; background: #f5f7f9; border: 1px solid var(--borde); border-radius: 5px; }
+    main { max-width: 1500px; padding: 28px 32px 40px; margin: auto; }
+    .breadcrumb { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .intro { margin: 0 0 24px; color: var(--muted); }
+    .card { padding: 24px; border: 1px solid var(--borde); border-radius: 11px; background: white; min-width: 0; }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .home-grid h2 { margin-bottom: 20px; }
+    .home-grid p { max-width: 52ch; }
+    .home-grid .primary { margin-top: 8px; }
+    .steps { padding-left: 22px; margin: 0; color: var(--muted); line-height: 1.7; }
+    .steps li + li { margin-top: 10px; }
+    .notice { background: #e6f2f0; color: #164f4c; border-radius: 9px; padding: 18px 20px; margin-top: 18px; line-height: 1.5; }
+    .notice p { margin: 6px 0 0; }
+    .toolbar, .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .toolbar { margin-bottom: 16px; justify-content: flex-start; gap: 10px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tab { text-align: left; padding: 10px 16px; min-width: 200px; }
+    .tab strong { display: block; }
+    .tab small { display: block; font-size: 12px; margin-top: 6px; }
+    .tab[aria-selected="true"] { background: var(--verde); border-color: var(--verde); color: white; }
+    .tab[aria-selected="true"]:hover { background: #066b65; }
+    .limit { color: var(--muted); font-size: 12px; margin: 0 0 20px; }
+    .limit.full { color: #785510; }
+    .section-head { margin-bottom: 20px; }
+    .section-head p { margin: 6px 0 0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th, td { padding: 14px 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+    th { color: var(--muted); background: #f5f7f9; font-weight: 400; }
+    th:first-child, td:first-child { padding-left: 12px; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .product-name { min-width: 170px; }
+    .product-name strong { display: block; font-weight: 500; line-height: 1.4; }
+    .product-name small { display: block; color: var(--muted); margin-top: 5px; font-size: 11px; }
+    .qty { width: 100px; text-align: right; font-variant-numeric: tabular-nums; }
+    .quantity-cell { width: 160px; }
+    .row-error { display: block; color: #a52a22; font-size: 12px; line-height: 1.45; margin-top: 6px; max-width: 210px; }
+    .row-error:empty { display: none; }
+    .remove { border-color: transparent; padding: 8px 10px; font-size: 12px; }
+    .empty { padding: 42px 20px; text-align: center; color: var(--muted); }
+    .empty strong { display: block; color: #1c3440; font-size: 16px; margin-bottom: 8px; }
+    .preparation-grid { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 20px; align-items: start; }
+    .preparation-main { min-width: 0; display: grid; gap: 20px; }
+    .preparation-main .table-wrap { position: relative; }
+    .preparation-grid > .total-card { position: sticky; top: 20px; }
+    @media (max-width: 1199px) { .preparation-grid { grid-template-columns: 1fr; } .preparation-grid > .total-card { position: static; } }
+    @media (max-height: 440px) { .preparation-grid > .total-card { position: static; } }
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend { font-weight: 600; font-size: 16px; margin-bottom: 18px; }
+    .radio-option { display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 8px 0; }
+    .delivery-fields { display: grid; gap: 16px; margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--borde); }
+    .field { display: grid; gap: 8px; }
+    .field label { font-size: 13px; }
+    .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .total-card { border-top: 3px solid var(--verde); }
+    .total-card .amount { display: block; font-size: 27px; font-weight: 700; margin: 10px 0 8px; font-variant-numeric: tabular-nums; }
+    .total-card button { width: 100%; margin-top: 12px; }
+    .error-box { background: #fff1ef; color: #912018; padding: 14px 18px; border-radius: 8px; margin-bottom: 18px; line-height: 1.5; }
+    .success { background: #e8f5ee; color: #215b3c; padding: 18px 20px; border-radius: 9px; margin-bottom: 20px; }
+    .success h2 { font-size: 18px; }
+    .success p { margin: 7px 0 0; }
+    .badge { display: inline-block; padding: 5px 8px; border-radius: 5px; background: #e8f5ee; color: #215b3c; font-size: 11px; }
+    .badge.low { background: #fff6df; color: #785510; }
+    .badge.zero { background: #f2f3f4; color: #526b7a; }
+    .confirmed-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0 0 24px; }
+    dt { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    dd { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+    .full-width { grid-column: 1 / -1; }
+    .receipt-total { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-top: 24px; }
+    .receipt-total strong { color: var(--verde); font-size: 26px; }
+    .stock-details { margin: 18px 0; }
+    .stock-details summary { cursor: pointer; padding: 12px 0; color: var(--verde); font-weight: 600; }
+    .stock-details p { margin: 5px 0; font-size: 12px; }
+    .closing-actions { margin-top: 20px; }
+    dialog { color: #1c3440; border: 1px solid var(--borde); border-radius: 12px; padding: 24px; max-height: calc(100dvh - 40px); }
+    dialog::backdrop { background: rgb(20 43 57 / 55%); }
+    #selector { width: min(1320px, calc(100% - 40px)); overflow: hidden; }
+    #selector[open] { display: flex; flex-direction: column; }
+    .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .dialog-heading p { margin: 7px 0 0; }
+    .dialog-heading button { flex-shrink: 0; }
+    .selector-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; margin-top: 22px; min-height: 0; }
+    .catalog { min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+    .search { display: flex; align-items: end; gap: 12px; padding: 3px 3px 18px; }
+    .search .field { flex: 1; }
+    .catalog-scroll { overflow: auto; min-height: 0; padding: 3px; }
+    #catalog-table { min-width: 710px; }
+    #catalog-table th, #catalog-table td { padding: 10px 7px; }
+    #catalog-table th { position: sticky; top: 0; z-index: 1; }
+    #catalog-table .product-name { min-width: 145px; }
+    #catalog-table .qty { width: 76px; min-height: 38px; padding: 8px; }
+    #catalog-table button[data-add] { min-height: 38px; padding: 8px 10px; font-size: 12px; }
+    .sort { border: 0; background: transparent; min-height: 30px; padding: 4px 0; font-size: 12px; color: inherit; white-space: nowrap; }
+    .added { color: #08736c !important; font-weight: 600; }
+    .pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 3px 3px; font-size: 12px; color: var(--muted); }
+    .pagination div { display: flex; gap: 10px; align-items: center; }
+    .pagination button { font-size: 12px; padding: 8px 10px; min-height: 36px; }
+    .basket { background: #f1f7f6; border: 1px solid #d6e6e3; border-radius: 9px; display: flex; flex-direction: column; min-height: 0; }
+    .basket-head { padding: 18px; border-bottom: 1px solid #d6e6e3; }
+    .basket-head p { margin: 5px 0 0; }
+    .basket-items { flex: 1; overflow-y: auto; padding: 0 18px; min-height: 90px; }
+    .basket-line { padding: 14px 0; border-bottom: 1px solid #d6e6e3; }
+    .basket-line strong { display: block; font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .basket-line div { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-top: 7px; }
+    .basket-total { padding: 18px; border-top: 1px solid #d6e6e3; }
+    .basket-total strong { display: block; font-size: 23px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .basket-total p { margin: 8px 0 0; }
+    #selector-status { min-height: 18px; margin: 14px 0 0; color: var(--verde); font-size: 12px; }
+    #cancel-dialog { width: min(480px, calc(100% - 32px)); }
+    #cancel-dialog p { color: var(--muted); }
+    .dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    #toast { position: fixed; bottom: 24px; right: 24px; z-index: 20; max-width: 480px; background: #1b313d; color: white; padding: 16px 20px; border-radius: 9px; box-shadow: 0 5px 20px #142b3920; }
+    #toast:empty { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1100px) { main { padding: 24px; } .sidebar { width: 180px; } .shell { margin-left: 180px; } .brand img { width: 146px; } .selector-layout { grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; } }
+    @media (max-width: 760px) { .sidebar { position: static; width: 100%; padding: 14px 20px; } .brand { display: flex; align-items: center; gap: 24px; } .brand img { width: 126px; height: 58px; } .brand p { margin: 0; } .menu, .sidebar footer { display: none; } .shell { margin: 0; } .header { padding: 14px 20px; } main { padding: 22px 16px; } .home-grid { grid-template-columns: 1fr; } .card { padding: 18px; } .user > span:first-child { display: none; } .selector-layout { grid-template-columns: minmax(0, 1fr); overflow: auto; } .catalog { min-height: 350px; } .basket { min-height: 210px; max-height: 300px; } #selector { padding: 16px; } .dialog-heading { align-items: start; gap: 10px; } .dialog-heading h2 { font-size: 18px; } .confirmed-meta { grid-template-columns: 1fr 1fr; } .tab { min-width: 170px; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0ndXRmLTgnPz4NCjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIxOC45Njg0IDIwLjI2MzIgNjEwLjc1ODAgMjc5Ljg3OTAiIHdpZHRoPSI2MTAuNzU4MCIgaGVpZ2h0PSIyNzkuODc5MCIgZmlsbD0iIzAwMDAwMCIgZmlsbC1ydWxlPSJldmVub2RkIj4NCjx0aXRsZT5CYXJyYWNhIENpcmlnbGlhbm8g4oCUIEU6IHJlc3RhdXJhY2nDs24gaW50ZWdyYWwgcmVmaW5hZGE8L3RpdGxlPg0KPGcgaWQ9IkJBUlJBQ0EiPjxwYXRoIGlkPSJpbmstMDciIGQ9Ik0gMjk3LjQyNzkxLDExMS42NzM4NCBMIDI4Ni45MDcxOSwxMTIuMTAyMTcgQyAyODUuNzEzOTUsMTEyLjE1MDc1IDI4NS40NDgxNCwxMDkuNTA4MjMgMjg1LjEyMDk5LDEwOC42ODAyNSBDIDI4NC4xNDY4OCwxMDYuMjE0ODggMjgxLjk4NzkzLDEwMy4xMTM2NiAyNzguOTk2NTYsMTAzLjYxMjE3IEMgMjc2LjcyMDI4LDEwMy45OTE1MiAyNzUuMTg1MjUsMTA2LjE0MTM3IDI3NC40NTQ0MiwxMDguMjA1MTMgQyAyNzMuODQ4MjQsMTA5LjkxNjg3IDI3My43Nzg5NSwxMTEuNzE1ODYgMjczLjY2NTgyLDExMy41MTE3MyBDIDI3My40Njk4NCwxMTYuNjIyNjIgMjczLjQ4OTQ2LDExOS42OTQ1NyAyNzMuODQyOTUsMTIyLjc5NjI1IEMgMjc0LjA5NDU5LDEyNS4wMDQyOCAyNzQuNTQ3MywxMjcuNDgwOTMgMjc2LjU4MTE1LDEyOC43MjQ4NiBDIDI3OC4yNjYzNiwxMjkuNzU1NTYgMjgxLjAxNjg1LDEzMC4xMTAzNCAyODIuNzA5NTEsMTI4Ljk0MDU2IEMgMjgzLjY2MTY3LDEyOC4yODI1NSAyODQuMzI4NjEsMTI3LjE4NzM3IDI4NC44NTU1OSwxMjYuMTcxMzEgQyAyODUuMzg4OTYsMTI1LjE0MjkyIDI4NS42NzI0MywxMjMuOTY4NjkgMjg2LjI1MTE1LDEyMi45NzEwOSBDIDI4Ni40OTUyMywxMjIuNTUwMzQgMjg2Ljc2MDQ3LDEyMi4xMzM3MSAyODcuMjk3MDksMTIyLjE0NzQzIEwgMjk3Ljk1OTY2LDEyMi40MTk4OCBDIDI5OC41MDE3MSwxMjIuNDMzNzMgMjk4LjcyNjkxLDEyMi45NDQ5MSAyOTguODg4NzMsMTIzLjM5MiBDIDI5OS4yNDMxMSwxMjQuMzcxMTIgMjk5LjI5OTE5LDEyNS41MzU4MyAyOTkuMTk4MDksMTI2LjU2NTYyIEMgMjk4LjgxMTkxLDEzMC40OTkzNyAyOTYuNDEzNDIsMTM0LjM3MDg2IDI5My4zMzY2MiwxMzYuNjgxNTYgQyAyODguNDczNDksMTQwLjMzMzgxIDI4MS4yNTc4NywxNDIuNjMxMDIgMjc1LjIyNjU3LDE0MS4zMjU4OSBDIDI3Mi4zNzA5NiwxNDAuNzA3OTYgMjY5LjgzMzA2LDEzOS4yNzI2NCAyNjcuNDA1OTcsMTM3LjY5NTA2IEMgMjY1LjUyOTQsMTM2LjQ3NTMxIDI2My43OTc0OCwxMzUuMjgxNzMgMjYyLjQwNjU1LDEzMy40ODA1NiBDIDI1OS44OTc3MywxMzAuMjMxOCAyNTkuMTUxNTMsMTI2LjU5Nzc4IDI1OC40NzMxNywxMjIuNjQwNjIgQyAyNTguMTg3MTksMTIwLjk3MjM5IDI1Ny42ODIyNSwxMTkuMzM3MSAyNTcuNjU2NjUsMTE3LjYzMzE2IEMgMjU3LjU3MjEyLDExMi4wMDkwNSAyNTguNTQ4NDEsMTA1LjQ0NTI1IDI2MS42NTU2NCwxMDAuNjQ0NjIgQyAyNjIuMzU5MzUsOTkuNTU3NCAyNjMuMzA2OTUsOTguNjQ4MzggMjY0LjE4MDE2LDk3LjcwNDIgQyAyNjUuODkzMDUsOTUuODUyMSAyNjcuODI3OTIsOTMuODgzNzkgMjcwLjE0NTMxLDkyLjgxNjQ1IEMgMjcxLjM5NTg2LDkyLjI0MDQ4IDI3Mi44MjYxOCw5Mi4wMDM3OSAyNzQuMTYyNDQsOTEuNzE0MzQgQyAyODAuMjcyNjEsOTAuMzkwODEgMjg3LjMxODAyLDkxLjQ2MTA1IDI5Mi4zMzEzMSw5NS40MzA2NyBDIDI5NS44NzAwNSw5OC4yMzI3MSAyOTguMTQyMDQsMTAyLjMzMzYzIDI5OS4wODUxMSwxMDYuNzU3MDkgQyAyOTkuNDI5NzgsMTA4LjM3Mzc4IDI5OS43ODk5OSwxMTEuNTc3NjggMjk3LjQyNzkxLDExMS42NzM4NCBaIiAvPg0KPHBhdGggaWQ9Imluay0wOCIgZD0iTSAxNjguODg5OTEsMTQwLjM3OTQ1IEMgMTY3LjUwOTI4LDE0MC4zNzk0NSAxNjYuODM0MTcsMTM5LjIzNDM4IDE2Ni44MzQxNywxMzcuOTIzNjggTCAxNjYuODM0MTcsOTQuNDM4NzMgQyAxNjYuODM0MTcsOTIuNjY2NjEgMTY4LjAzMjA4LDkxLjQ1NTc5IDE2OS43MzIzNCw5MS40NTU3OSBMIDE4OS42NzUzMiw5MS40NTU3OSBDIDE5Mi42ODMxLDkxLjQ1NTc5IDE5NS44Mjc0NCw5MS40NzY1NCAxOTguNzUwMzQsOTIuMjk3MjEgQyAxOTkuODc3NjQsOTIuNjEzNzIgMjAwLjgxNzA4LDkzLjIzMDMyIDIwMS44NDA0NCw5My43NzgxNSBDIDIwNC43NjE4Nyw5NS4zNDIwNCAyMDcuMDk1MTIsOTcuMjc0NDMgMjA4LjM4ODMzLDEwMC40OTA2OSBDIDIwOS4wNzQ2MiwxMDIuMTk3NTMgMjA5LjMyNzg2LDEwNC4wNzE5OCAyMDkuNDU2MjIsMTA1Ljg5OTg1IEMgMjA5LjU4Nzk5LDEwNy43NzYwOCAyMDkuNTg5MywxMDkuNjkxMDEgMjA4Ljk5ODQ5LDExMS40OTQyNCBDIDIwOC4zOTY2NCwxMTMuMzMxMTYgMjA3LjI2MDk0LDExNC45MTI3IDIwNS45MjU0NiwxMTYuMjcyMzMgQyAyMDQuNzY3NDMsMTE3LjQ1MTMxIDIwMi45MTM4MiwxMTguNTM4MTUgMjAyLjM3ODU2LDEyMC4xODg2NiBDIDIwMi4xNDU2NiwxMjAuOTA2ODEgMjAyLjIwNTIsMTIxLjcyODc5IDIwMi4yMzI3OSwxMjIuNDczMjYgQyAyMDIuMjU0NDksMTIzLjA1ODY5IDIwMi4zMjQ3NiwxMjMuNjIwMDkgMjAyLjU2MzAzLDEyNC4xNTkwNSBMIDIwOS4wNTA3OCwxMzguODMzOTQgQyAyMDkuNTc3MTksMTQwLjAyNDY0IDIwOC44OTczNCwxNDAuNzA3NyAyMDcuNzMzMywxNDAuNzA3NyBMIDE5NC42OTgyOSwxNDAuNzA3NyBDIDE5My4zMzU3MywxNDAuNzA3NyAxOTIuNDU1NywxMzkuNzg5MjMgMTkyLjAwMDY2LDEzOC41NzE0NCBMIDE4Ny43Mzc1NiwxMjcuMTYyNDIgQyAxODcuMjExODQsMTI1Ljc1NTUgMTg2LjcxMjgzLDEyNC4wODM2MyAxODUuNDI1ODQsMTIzLjE4NDM1IEMgMTg0LjE2MzA3LDEyMi4zMDE5OSAxODIuNTc2NzYsMTIzLjIwNDc5IDE4Mi4wOTUwNSwxMjQuNTU3NTUgQyAxODEuODU5MjksMTI1LjIxOTYxIDE4MS45NDAzMiwxMjUuOTQ2MTQgMTgxLjk0MDMyLDEyNi42MzU4NSBMIDE4MS45NDAzMiwxMzcuODMyNDYgQyAxODEuOTQwMzIsMTM5LjI5NDg1IDE4MS4wMTI0NiwxNDAuMzc5NDUgMTc5LjU2MDU5LDE0MC4zNzk0NSBMIDE2OC44ODk5MSwxNDAuMzc5NDUgWiBNIDE4Mi4wOTk5OSwxMDQuMTQ5MjIgTCAxODIuMDk5OTksMTA5LjI4Mzg5IEMgMTgyLjA5OTk5LDExMS4wMjQyIDE4NC4yMDQyNiwxMTEuMDUzODUgMTg1LjUxNTA1LDExMS4xMzMwNSBDIDE4OC4zMjMyOCwxMTEuMzAyNzQgMTkzLjI5MTMzLDExMC44Mzc3MyAxOTMuMzMzMDcsMTA3LjAwODg1IEMgMTkzLjMzODEzLDEwNi41NDU0NyAxOTMuMjU0MTcsMTA2LjA4MjQzIDE5My4wOTEyNywxMDUuNjQ5OCBDIDE5MS45Mzc4MSwxMDIuNTg2NDMgMTg4LjI5NjI3LDEwMi43NzY2MiAxODUuNjU2MTIsMTAzLjAyNDU4IEMgMTg0Ljc1MDI3LDEwMy4xMDk2NiAxODMuODE3MjYsMTAzLjE4MTQ5IDE4Mi45MzE4NywxMDMuNDAxOSBDIDE4Mi41MTQ2OSwxMDMuNTA1NzUgMTgyLjA5OTk5LDEwMy42NTAxNyAxODIuMDk5OTksMTA0LjE0OTIyIFoiIC8+DQo8cGF0aCBpZD0iaW5rLTA5IiBkPSJNIDIxNC4zMDUzNSwxNDAuODgzIEMgMjEzLjcxNjczLDE0MC44ODMgMjEzLjI4OTc3LDE0MC4zMDQ0NCAyMTMuNDQ2MTUsMTM5LjcxODY5IEwgMjI1Ljk4OTgsOTIuNzMyNjEgQyAyMjYuMTczNDIsOTIuMDQ0ODEgMjI2Ljc3OTQ4LDkxLjU2ODMxIDIyNy40NzA2Nyw5MS41NjgzMSBMIDI0MS40NzQ1Nyw5MS41NjgzMSBDIDI0Mi4xNjY0LDkxLjU2ODMxIDI0Mi43NzM2OCw5Mi4wNDM1OSAyNDIuOTYwNDEsOTIuNzMxMTkgTCAyNTUuNzIxMTIsMTM5LjcyMDEyIEMgMjU1Ljg3OTcxLDE0MC4zMDQwOSAyNTUuNDU0NDUsMTQwLjg4MyAyNTQuODY2ODgsMTQwLjg4MyBMIDI0NC4xMzQzNCwxNDAuODgzIEMgMjQzLjQyMzAxLDE0MC44ODMgMjQyLjc3ODU3LDE0MC40NTAwNyAyNDIuNDkwNTcsMTM5Ljc3ODcxIEwgMjM5LjU5MzczLDEzMy4wMjYxMiBDIDIzOS4zMDU3MiwxMzIuMzU0NzcgMjM4LjY2MTI4LDEzMS45MjE4NCAyMzcuOTQ5OTYsMTMxLjkyMTg0IEwgMjI4LjQ2MzE3LDEzMS45MjE4NCBDIDIyNy43NTc1MywxMzEuOTIxODQgMjI3LjEyNDAxLDEzMi4zNjgyNyAyMjYuODY3MDQsMTMzLjA0NjYxIEwgMjI0LjMyNDU2LDEzOS43NTgyMiBDIDIyNC4wNjc1OSwxNDAuNDM2NTcgMjIzLjQzNDA4LDE0MC44ODMgMjIyLjcyODQ0LDE0MC44ODMgTCAyMTQuMzA1MzUsMTQwLjg4MyBaIE0gMjMyLjg2MjE3LDExMC41Njg2NyBDIDIzMy4wMDM1NywxMTAuMTE2NDUgMjMzLjYyMjk1LDExMC4xMTUxMSAyMzMuNzY2MTksMTEwLjU2NjcxIEwgMjM2LjI3MjM5LDExOC40NjgyOSBDIDIzNi40OTY3MiwxMTkuMTc1NTYgMjM1Ljk4NjE4LDExOS45MDI1OSAyMzUuMjY1MTgsMTE5LjkwMjU5IEwgMjMxLjQwNTgsMTE5LjkwMjU5IEMgMjMwLjY4MzQ4LDExOS45MDI1OSAyMzAuMTcwODksMTE5LjE3NTg2IDIzMC4zOTI3NCwxMTguNDY2MzMgTCAyMzIuODYyMTcsMTEwLjU2ODY3IFoiIC8+DQo8cGF0aCBpZD0iaW5rLTEwIiBkPSJNIDMwMi4wNzY0NywxNDAuOTQ5MzggQyAzMDEuNDcxMzgsMTQwLjk0OTM4IDMwMS4wMzI0OCwxNDAuMzc0NTYgMzAxLjE5MzIzLDEzOS43OTI2IEwgMzE0LjA4Nzc0LDkzLjEwOTk2IEMgMzE0LjI3NjQ5LDkyLjQyNjYgMzE0Ljg5OTUsOTEuOTUzMTggMzE1LjYxMDAyLDkxLjk1MzE4IEwgMzMwLjAwNTYyLDkxLjk1MzE4IEMgMzMwLjcxNjgsOTEuOTUzMTggMzMxLjM0MTA2LDkyLjQyNTM5IDMzMS41MzMwMiw5My4xMDg1NCBMIDM0NC42NTA2NSwxMzkuNzk0MDEgQyAzNDQuODEzNjcsMTQwLjM3NDIxIDM0NC4zNzY1MiwxNDAuOTQ5MzggMzQzLjc3MjUyLDE0MC45NDkzOCBMIDMzMi43Mzk3OCwxNDAuOTQ5MzggQyAzMzIuMDA4NTUsMTQwLjk0OTM4IDMzMS4zNDYxLDE0MC41MTkyNSAzMzEuMDUwMDMsMTM5Ljg1MjIzIEwgMzI4LjA3MjE3LDEzMy4xNDMyNSBDIDMyNy43NzYxLDEzMi40NzYyMyAzMjcuMTEzNjUsMTMyLjA0NjEgMzI2LjM4MjQyLDEzMi4wNDYxIEwgMzE2LjYzMDI4LDEzMi4wNDYxIEMgMzE1LjkwNDksMTMyLjA0NjEgMzE1LjI1MzY3LDEzMi40ODk2NSAzMTQuOTg5NTIsMTMzLjE2MzYxIEwgMzEyLjM3NTkyLDEzOS44MzE4NyBDIDMxMi4xMTE3NiwxNDAuNTA1ODMgMzExLjQ2MDUzLDE0MC45NDkzOCAzMTAuNzM1MTUsMTQwLjk0OTM4IEwgMzAyLjA3NjQ3LDE0MC45NDkzOCBaIE0gMzIxLjE1MjMzLDExMC44MzA4MyBDIDMyMS4yOTc2OCwxMTAuMzgxNTMgMzIxLjkzNDM5LDExMC4zODAyIDMyMi4wODE2MywxMTAuODI4ODggTCAzMjQuNjU3OTQsMTE4LjY3OTQzIEMgMzI0Ljg4ODU0LDExOS4zODIxMyAzMjQuMzYzNzEsMTIwLjEwNDQ3IDMyMy42MjI1NSwxMjAuMTA0NDcgTCAzMTkuNjU1MjIsMTIwLjEwNDQ3IEMgMzE4LjkxMjcsMTIwLjEwNDQ3IDMxOC4zODU3NywxMTkuMzgyNDMgMzE4LjYxMzgzLDExOC42Nzc0OCBMIDMyMS4xNTIzMywxMTAuODMwODMgWiIgLz4NCjxwYXRoIGlkPSJpbmstMTEiIGQ9Ik0gMjguODUxOTcsMTQwLjEyMzQ0IEMgMjcuMjM3MjcsMTQwLjEyMzQ0IDI2LjA5NDMzLDEzOC44NzExOSAyNi4wOTQzMywxMzcuMjkxODcgTCAyNi4wOTQzMyw5NC4zNTY4OCBDIDI2LjA5NDMzLDkyLjYzNDAzIDI3LjMwMjE3LDkxLjIzNTE3IDI5LjAzODM3LDkxLjIzNTE3IEwgNDguMjQxMDQsOTEuMjM1MTcgQyA1MS4xODM3Miw5MS4yMzUxNyA1NC4zNTA0NSw5MS4yMTIzNyA1Ny4xMTMzMSw5Mi4zNjYwNCBDIDU5LjA3NTg0LDkzLjE4NTUzIDYxLjUyOTIyLDk0Ljk2MjY1IDYyLjc1OTUzLDk2LjcwNTk1IEMgNjQuNjAxNTIsOTkuMzE1OTggNjUuNDczMzMsMTAzLjMyODIyIDY0LjkzMTc3LDEwNi40NDI2IEMgNjQuNTg4MjYsMTA4LjQxODA3IDYzLjcxNzU4LDExMC4yNjQgNjIuNDcxOTQsMTExLjgzNTE1IEMgNjEuODI5NTUsMTEyLjY0NTQxIDYwLjM3MzgzLDExMy43MDQ5MSA2MC41NzMyMSwxMTQuODcyNTUgQyA2MC43ODMxOSwxMTYuMTAyMzMgNjIuNTcxNTcsMTE2Ljg0MzM1IDYzLjM2Njg1LDExNy42Nzk4OCBDIDY0LjU0MDY3LDExOC45MTQ1NyA2NS4yMTc3NCwxMjAuNTQyODQgNjUuNjQxMiwxMjIuMTY2NzYgQyA2Ni4wNjk4MSwxMjMuODEwNDQgNjYuMjQzMjYsMTI1LjUyMzM4IDY2LjIxNywxMjcuMjE5MjUgQyA2Ni4xNzY3MSwxMjkuODIwMDMgNjUuNzI1MjYsMTMyLjc2NzM1IDY0LjEyNzcxLDEzNC45MDk4MyBDIDYzLjIzNjA2LDEzNi4xMDU2MSA2MS44OTE3NiwxMzYuODk0NzcgNjAuNTk0MzgsMTM3LjU5NDM5IEMgNTYuODEyMDQsMTM5LjYzNDA1IDUyLjMxMzcyLDE0MC4xMjM0NCA0OC4wNjk1MywxNDAuMTIzNDQgTCAyOC44NTE5NywxNDAuMTIzNDQgWiBNIDQwLjAyNTM0LDEyMi45MjI5MyBMIDQwLjAyNTM0LDEyNy4xMjA1MSBDIDQwLjAyNTM0LDEyNy41MTIzOSAzOS45MTI0MywxMjguMDk5NyA0MC4yMDYxNywxMjguNDIyMjYgQyA0MC44NjI2MSwxMjkuMTQzMDkgNDIuNzE3MTMsMTI4Ljg5MTY5IDQzLjU5Njg1LDEyOC44NzY3NiBDIDQ2LjM3MDkxLDEyOC44Mjk2OCA1MS41NDQzLDEyOC44NjQ2OSA1MS41OTM3LDEyNC45NTE1OSBDIDUxLjY0NTYzLDEyMC44Mzc2NSA0Ni4yMDk2MSwxMjAuODQ5MyA0My4zNjkxMywxMjEuMTYyNTIgQyA0Mi4wOTgwMSwxMjEuMzAyNjggNDAuMDI1MzQsMTIxLjI0OTAyIDQwLjAyNTM0LDEyMi45MjI5MyBaIE0gNDAuMTA5NCwxMDQuMzU3OTkgTCA0MC4xMDk0LDEwNy45MTYzMiBDIDQwLjEwOTQsMTA5Ljc1ODg4IDQxLjg4NzkxLDEwOS44NTQ3NyA0My4zOTMzNywxMDkuODk5MzkgQyA0NS45MzU1NSwxMDkuOTc0NzYgNTAuNTA2NTQsMTA5LjY3MTMyIDUwLjYzMjA3LDEwNi4yODc5NSBDIDUwLjc2MzIyLDEwMi43NTMwNSA0NS45NjM1NywxMDIuMTU4NzggNDMuMzM1OTMsMTAyLjM4NTM4IEMgNDIuMDYxMjgsMTAyLjQ5NTMxIDQwLjEwOTQsMTAyLjc1MzA5IDQwLjEwOTQsMTA0LjM1Nzk5IFoiIC8+DQo8cGF0aCBpZD0iaW5rLTEyIiBkPSJNIDY5Ljk5ODQzLDE0MC4xNjM2NCBDIDY5LjM5MTMzLDE0MC4xNjM2NCA2OC45NTA5OCwxMzkuNTg3OTggNjkuMTEyMjYsMTM5LjAwNTE4IEwgODIuMDQ5NTQsOTIuMjU1MzQgQyA4Mi4yMzg5Miw5MS41NzEgODIuODY0LDkxLjA5Njg5IDgzLjU3Njg3LDkxLjA5Njg5IEwgOTguMDIwMjIsOTEuMDk2ODkgQyA5OC43MzM3Niw5MS4wOTY4OSA5OS4zNjAxLDkxLjU2OTc4IDk5LjU1MjY5LDkyLjI1MzkyIEwgMTEyLjcxMzgzLDEzOS4wMDY2IEMgMTEyLjg3NzQsMTM5LjU4NzY0IDExMi40Mzg3OSwxNDAuMTYzNjQgMTExLjgzMjc5LDE0MC4xNjM2NCBMIDEwMC43NjM0NSwxNDAuMTYzNjQgQyAxMDAuMDI5OCwxNDAuMTYzNjQgOTkuMzY1MTUsMTM5LjczMjg4IDk5LjA2ODEsMTM5LjA2NDkxIEwgOTYuMDgwMzYsMTMyLjM0NjI2IEMgOTUuNzgzMzEsMTMxLjY3ODI5IDk1LjExODY2LDEzMS4yNDc1MyA5NC4zODUsMTMxLjI0NzUzIEwgODQuNjAwNTIsMTMxLjI0NzUzIEMgODMuODcyNzMsMTMxLjI0NzUzIDgzLjIxOTM0LDEzMS42OTE3MiA4Mi45NTQzMSwxMzIuMzY2NjUgTCA4MC4zMzIwNCwxMzkuMDQ0NTIgQyA4MC4wNjcwMSwxMzkuNzE5NDUgNzkuNDEzNjIsMTQwLjE2MzY0IDc4LjY4NTgzLDE0MC4xNjM2NCBMIDY5Ljk5ODQzLDE0MC4xNjM2NCBaIE0gODkuMTM3NTcsMTEwLjAwMTcyIEMgODkuMjgzNCwxMDkuNTUxNzggODkuOTIyMjIsMTA5LjU1MDQ0IDkwLjA2OTk1LDEwOS45OTk3NyBMIDkyLjY1NDgsMTE3Ljg2MTYyIEMgOTIuODg2MTcsMTE4LjU2NTM0IDkyLjM1OTYsMTE5LjI4ODcxIDkxLjYxNTk4LDExOS4yODg3MSBMIDg3LjYzNTQ5LDExOS4yODg3MSBDIDg2Ljg5MDUxLDExOS4yODg3MSA4Ni4zNjE4MywxMTguNTY1NjMgODYuNTkwNjQsMTE3Ljg1OTY3IEwgODkuMTM3NTcsMTEwLjAwMTcyIFoiIC8+DQo8cGF0aCBpZD0iaW5rLTEzIiBkPSJNIDEyMC4wNDIyOSwxMzkuNjUxNzUgQyAxMTguNjY4MTUsMTM5LjY1MTc1IDExNy45OTYyMiwxMzguNTE3ODcgMTE3Ljk5NjIyLDEzNy4yMTk5OCBMIDExNy45OTYyMiw5NC4xNTk5OCBDIDExNy45OTYyMiw5Mi40MDUxNyAxMTkuMTg4NDksOTEuMjA2MTggMTIwLjg4MDc1LDkxLjIwNjE4IEwgMTQwLjcyOTk1LDkxLjIwNjE4IEMgMTQzLjcyMzU5LDkxLjIwNjE4IDE0Ni44NTMxNSw5MS4yMjY3MyAxNDkuNzYyMyw5Mi4wMzkzOCBDIDE1MC44ODQzLDkyLjM1MjggMTUxLjgxOTMxLDkyLjk2MzM4IDE1Mi44Mzc4Niw5My41MDU4NCBDIDE1NS43NDU1NSw5NS4wNTQ0NSAxNTguMDY3ODQsOTYuOTY3OTcgMTU5LjM1NDk2LDEwMC4xNTI4IEMgMTYwLjAzODAzLDEwMS44NDI5NSAxNjAuMjkwMDcsMTAzLjY5OTA5IDE2MC40MTc4MywxMDUuNTA5MDkgQyAxNjAuNTQ4OTgsMTA3LjM2Njk4IDE2MC41NTAyOSwxMDkuMjYzMiAxNTkuOTYyMjYsMTExLjA0ODgxIEMgMTU5LjM2MzIzLDExMi44Njc3OCAxNTguMjMyODgsMTE0LjQzMzg3IDE1Ni45MDM2OCwxMTUuNzgwMjEgQyAxNTUuNzUxMDksMTE2Ljk0NzY3IDE1My45MDYxOSwxMTguMDIzODggMTUzLjM3MzQ1LDExOS42NTgyNyBDIDE1My4xNDE2NSwxMjAuMzY5NCAxNTMuMjAwOTEsMTIxLjE4MzM1IDE1My4yMjgzNywxMjEuOTIwNTQgQyAxNTMuMjQ5OTcsMTIyLjUwMDI1IDE1My4zMTk5MSwxMjMuMDU2MTYgMTUzLjU1NzA2LDEyMy41ODk4NiBMIDE2MC4wMTQzLDEzOC4xMjEzNCBDIDE2MC41MzgyMywxMzkuMzAwNCAxNTkuODYxNTgsMTM5Ljk3Njc5IDE1OC43MDMwMSwxMzkuOTc2NzkgTCAxNDUuNzI5MywxMzkuOTc2NzkgQyAxNDQuMzczMTUsMTM5Ljk3Njc5IDE0My40OTcyNiwxMzkuMDY3MjkgMTQzLjA0NDM2LDEzNy44NjE0MSBMIDEzOC44MDEzLDEyNi41NjM4OCBDIDEzOC4yNzgwNiwxMjUuMTcwNzEgMTM3Ljc4MTM5LDEyMy41MTUxOCAxMzYuNTAwNDUsMTIyLjYyNDY4IEMgMTM1LjI0MzYzLDEyMS43NTA5NSAxMzMuNjY0NzcsMTIyLjY0NDkyIDEzMy4xODUzMywxMjMuOTg0NDcgQyAxMzIuOTUwNjgsMTI0LjY0MDA2IDEzMy4wMzEzMywxMjUuMzU5NDggMTMzLjAzMTMzLDEyNi4wNDI0NiBMIDEzMy4wMzEzMywxMzcuMTI5NjUgQyAxMzMuMDMxMzMsMTM4LjU3Nzc1IDEzMi4xMDc4MywxMzkuNjUxNzUgMTMwLjY2Mjc5LDEzOS42NTE3NSBMIDEyMC4wNDIyOSwxMzkuNjUxNzUgWiBNIDEzMy4xOTAyNSwxMDMuNzc1NTcgTCAxMzMuMTkwMjUsMTA4Ljg2MDA2IEMgMTMzLjE5MDI1LDExMC41ODMzNyAxMzUuMjg0NjIsMTEwLjYxMjczIDEzNi41ODkyNCwxMTAuNjkxMTYgQyAxMzkuMzg0MjcsMTEwLjg1OTE4IDE0NC4zMjg5NiwxMTAuMzk4NzEgMTQ0LjM3MDUxLDEwNi42MDcyNSBDIDE0NC4zNzU1NCwxMDYuMTQ4NCAxNDQuMjkxOTcsMTA1LjY4OTg4IDE0NC4xMjk4NCwxMDUuMjYxNDkgQyAxNDIuOTgxOCwxMDIuMjI4MDYgMTM5LjM1NzM5LDEwMi40MTYzOCAxMzYuNzI5NjYsMTAyLjY2MTkyIEMgMTM1LjgyODA3LDEwMi43NDYxNyAxMzQuODk5NDQsMTAyLjgxNzI5IDEzNC4wMTgyMSwxMDMuMDM1NTUgQyAxMzMuNjAzLDEwMy4xMzgzOCAxMzMuMTkwMjUsMTAzLjI4MTQgMTMzLjE5MDI1LDEwMy43NzU1NyBaIiAvPg0KPC9nPjxnIGlkPSJDaXJpZ2xpYW5vIj48cGF0aCBpZD0iaW5rLTAxIiBkPSJNIDI0Ny4zNzIxNiwyMjUuMTEyMTIgQyAyNDYuNjQwODcsMjI1LjIyMDE0IDI0Ni4wMzI1NywyMjUuNzc1MDcgMjQ1LjM3NTgxLDIyNi4yMjUwNyBDIDI0My41NzI4NCwyMjcuNDYwNDUgMjQyLjE3MzE5LDIyOS4xNjUyIDI0MC41MjI2NSwyMzAuNTc3NjMgQyAyMzguNzA0MTMsMjMyLjEzMzgyIDIzNi42MzA4OCwyMzMuMzY0NDQgMjM0LjgwNjM4LDIzNC45MjM1NiBDIDIzMi41NTA1NywyMzYuODUxMjUgMjMwLjMyOTc2LDIzOC43MDAzIDIyNy45ODI0MywyNDAuNTEzOTQgQyAyMjYuNzIwNjcsMjQxLjQ4ODgyIDIyNS41ODI1LDI0Mi41NDQ2NCAyMjQuMTgzMjgsMjQzLjMzMTQ3IEMgMjIxLjM1NzQxLDI0NC45MjA1NCAyMTcuMzI0MTYsMjQ3Ljk4MDczIDIxNC4yMTU2MSwyNDUuMzI4NDcgQyAyMTIuNDU3MTcsMjQzLjgyODE1IDIxMS40NTg2OSwyNDEuMzIzMzMgMjEwLjg1MTkzLDIzOS4xNTM4NCBDIDIxMC41NDU5MywyMzguMDU5NzIgMjEwLjMyNDczLDIzNi41NjU4MSAyMDkuODQ4MDUsMjM1LjY5ODYyIEMgMjAzLjg4NzczLDIzOC4zODQ3MyAxOTkuOTk1MjgsMjQ0Ljg2MzY5IDE5My4zNDQ2NiwyNDYuNDAyNzQgQyAxODkuNTk4ODMsMjQ3LjI2OTU3IDE4NS4yNzM3OCwyNDMuNjE4NzMgMTg1LjQ4Mzg0LDIzOS43NjcgQyAxODUuNTY3MzMsMjM4LjIzNiAxODYuMzc5ODIsMjM2Ljg1MzA2IDE4Ni45OTQ2OSwyMzUuNDg1NDggQyAxODcuNzkzOTUsMjMzLjcwNzgyIDE4OC40MzUxNywyMzEuODc3MTEgMTg5LjM0MzE5LDIzMC4xNDc5MyBDIDE4OS45NzQ5NSwyMjguOTQ0ODIgMTkxLjI3NTksMjI2Ljg4NTY0IDE5MC44NjAyNiwyMjUuNTg3MiBDIDE5MC4wMTc2OCwyMjUuMzg1MjIgMTg5LjE2MjU4LDIyNi4xOTIxOCAxODguNDAzMDEsMjI2LjY5NDU3IEMgMTg2LjY4NjY0LDIyNy44Mjk4IDE4NS4wMDU0MSwyMjguODkxNjMgMTgzLjA0NDkyLDIyOS41NjY2OCBDIDE4MS44Nzg3NCwyMjkuOTY4MjMgMTgwLjY1MTE4LDIzMC4yNjMzOSAxNzkuNDEyNzQsMjMwLjI4Mjg5IEMgMTc4LjQ4MjEsMjMwLjI5NzU1IDE3Ny41NTMwNCwyMzAuMTQyMDggMTc2LjY4Nzg0LDIyOS43OTUwMSBDIDE3Ni4wNTg5OCwyMjkuNTQyNzUgMTc1LjQ2MzI5LDIyOS4xOTQ4IDE3NC45NTQ4NSwyMjguNzQ1MDUgQyAxNzEuODI1ODgsMjI1Ljk3NzIxIDE3My44NjAyMywyMjEuMzY1OTMgMTc0Ljc3NDg0LDIxOC4wNjg5MyBDIDE3NS4wNjE4MywyMTcuMDM0NDEgMTc1LjQ0MjY4LDIxNS42NDM3NSAxNzUuMjQ5NzMsMjE0LjY0OTk5IEMgMTcyLjM1MDI0LDIxNC45MDQ5IDE2OS4zMjY0NywyMTguMTQ5MzkgMTY3LjI0MTA5LDIyMC4wMzM1NCBDIDE2NS41NzY2NiwyMjEuNTM3MzYgMTY0LjA5OTcxLDIyMy4yMDEzNSAxNjIuNTAxMTMsMjI0Ljc2ODIyIEMgMTU3Ljk3MDE2LDIyOS4yMDkyOCAxNTMuNTg3MjcsMjMzLjY3MTk2IDE0OS43MzQ5LDIzOC43MjY0IEMgMTQ4LjAwMTIxLDI0MS4wMDEwNiAxNDYuNzY1LDI0My4xNjI4NiAxNDUuNTM3ODUsMjQ1LjczMzQ2IEMgMTQ1LjIzMjUyLDI0Ni4zNzMwNiAxNDQuNTM1NTYsMjQ3Ljk5ODk3IDE0My43ODcxNSwyNDguMTU5NCBDIDE0Mi42NDQwMywyNDguNDA0NDQgMTQwLjg0MTg0LDI0Ni42NzM2IDE0MC4yMzEwMywyNDUuODY0ODkgQyAxMzguMTU2NzYsMjQzLjExODU2IDEzOC40MzI1OSwyNDAuMDk2NiAxMzkuNzExMjIsMjM3LjEwODcxIEMgMTQwLjI2MTA2LDIzNS44MjM4NyAxNDEuNTUzMDUsMjMzLjY0ODkxIDE0MS4zMjI0NCwyMzIuMzQ1NDUgQyAxMzkuNDg2NzMsMjMyLjExMjE4IDEzNi45OTAyNywyMzQuNDk0MDEgMTM1LjY1MjA3LDIzNS42NjE5OSBDIDEzMi4wOTUwNiwyMzguNzY2NTYgMTI4Ljg2NTM0LDI0MS44MjUxMiAxMjQuODcwMjUsMjQ0LjM4OTM3IEMgMTIzLjgzNTM3LDI0NS4wNTM2MSAxMjIuODU0MDcsMjQ1Ljg0OTIxIDEyMS43MzM4MiwyNDYuMzY4MjcgQyAxMTguNjM0MTIsMjQ3LjgwNDUxIDExNC43OTgxNCwyNDUuOTg5NzQgMTEzLjQ4NDg1LDI0Mi45MzM3MiBDIDExMi40Njk5MSwyNDAuNTcxOTcgMTEzLjQ3MjM2LDIzNy45MDIwOCAxMTIuNzc0ODQsMjM1LjU0NjA5IEMgMTA5LjY3MTQ3LDIzNS43MDA0MyAxMDcuMzI2NjEsMjM4LjIyMzYgMTA0Ljk5NDM1LDI0MC4wNDM1NyBDIDEwMi44MTEzNiwyNDEuNzQ3MDYgMTAwLjQxNDgzLDI0My4wNDk4NSA5OC4xMDUwNSwyNDQuNTU4OTIgQyA5Ni42ODIyMywyNDUuNDg4NDkgOTUuMzgxMzksMjQ2LjU4NDc1IDkzLjk3NTYsMjQ3LjUzNzc5IEMgOTIuNDAyNjgsMjQ4LjYwNDE0IDkwLjY2NDI5LDI0OS4zNTMxMyA4OS4wMjc1OSwyNTAuMzA3NzggQyA4NC43NTIwOSwyNTIuODAxNTggODAuNTg3NywyNTUuMTI5MTkgNzYuMTAwNDcsMjU3LjIzMDk0IEMgNzEuMjE3MDUsMjU5LjUxODI2IDY2LjM0NDY4LDI2MS40NTczMiA2MS4yNTYwNCwyNjMuMjI4ODMgQyA1OC4zNzgyMSwyNjQuMjMwNjkgNTUuMzY5NzYsMjY1LjMzMDk1IDUyLjM4MDc5LDI2NS45MzY4OCBDIDUwLjcxNTkxLDI2Ni4yNzQzOSA0OS4wMTEzNiwyNjYuMjg3NTggNDcuMzI5ODMsMjY2LjQ5Nzg4IEMgNDQuMjU1MDksMjY2Ljg4MjQxIDQxLjYzNjQ2LDI2Ni42Nzg2OCAzOC41NzM0OSwyNjYuMzYzNjIgQyAzNi42MjE4NCwyNjYuMTYyODcgMzQuNzIwODUsMjY2LjA3NjUxIDMyLjg0OTU3LDI2NS40MjMzMiBDIDI4LjM4MjM1LDI2My44NjM5OSAyNC4zODM0LDI2MC41NTUxMSAyMS45MDE4MiwyNTYuNTU1MDIgQyAxOS40ODE3NCwyNTIuNjU0MDUgMTguOTMxNzIsMjQ3Ljk0MTExIDE5LjA0ODY5LDI0My40NDE5NyBDIDE5LjEzMDk3LDI0MC4yNzcyNSAxOS42OTIwOCwyMzcuMzUyODYgMjAuMzg0NjksMjM0LjI3OTA4IEMgMjAuNzI0MjcsMjMyLjc3MjA4IDIwLjkyNDU3LDIzMS4yNDM2NyAyMS40MzY4OCwyMjkuNzc5NTYgQyAyMy4xOTQ5NSwyMjQuNzU1MjQgMjUuODk1MTIsMjIwLjAxOTc2IDI4LjMzMDI1LDIxNS4zMDQ1IEMgMzEuNzIyOTcsMjA4LjczNTAyIDM2Ljc2MTQ0LDIwMy4zMzA2OCA0MS41NzAwOSwxOTcuNzkzNjggQyA0NC4xMzc1OSwxOTQuODM3MjcgNDYuNjU5MzcsMTkxLjkyMDY3IDQ5LjQ5NDY2LDE4OS4yMDc5MSBDIDUxLjY2MzIyLDE4Ny4xMzMwNSA1NC4wMjk3OCwxODUuMjgzMzcgNTYuMjc1ODYsMTgzLjI5NTI4IEMgNTguNjYzNywxODEuMTgxNzMgNjAuOTM5NCwxNzguODk0MzcgNjMuNDc5ODIsMTc2Ljk2MTI1IEMgNjQuOTg2NywxNzUuODE0NiA2Ni42NzQ2OSwxNzQuOTMwMTkgNjguMjUyOTcsMTczLjg4ODUxIEMgNzAuOTI1MDcsMTcyLjEyNDkgNzMuNTI1MTQsMTcwLjI5MTgxIDc2LjIyMzU1LDE2OC41NjUzMSBDIDc5LjIwNzU1LDE2Ni42NTYwOCA4MS45MzYxNiwxNjQuMzU3NjUgODUuMDY4MzksMTYyLjY3MjEgQyA4OC45NjE3NywxNjAuNTc2OTUgOTMuMzc1NDQsMTU5LjEyNzI3IDk3LjQzNDUzLDE1Ny4zNTI0NiBDIDEwNS42NzI1MiwxNTMuNzUwNDcgMTE1LjA2OTExLDE1MS4wMjc3MSAxMjQuMTM5MjgsMTUxLjM3NyBDIDEyNy42NzM5MSwxNTEuNTEzMTIgMTMxLjU3MDA2LDE1MS45ODk5MiAxMzQuNzYyNTUsMTUzLjYxMDYyIEMgMTM4LjkwMjIyLDE1NS43MTIxOCAxNDEuNDg4OTYsMTYxLjAyOTY5IDE0MS4wNDMyOSwxNjUuNjA1ODkgQyAxNDAuODQzOCwxNjcuNjU0MjggMTM5Ljg3MjU2LDE2OS42NTIxIDEzOS4wMDM3MSwxNzEuNDkwOTYgQyAxMzcuMjIwMTksMTc1LjI2NTY3IDEzNS4zMzk3MSwxNzguODg5MjEgMTMyLjI4OTgyLDE4MS44MzM1IEMgMTMwLjI0OTksMTgzLjgwMjc5IDEyNy42MjAzMywxODUuMzQ3MjIgMTI1LjI5NDY5LDE4Ni45NjI5NyBDIDEyMS44NDgzMiwxODkuMzU3MzUgMTE3LjcyNjIxLDE5MS42OTYzNSAxMTMuNDg1ODgsMTkyLjE4NTc0IEMgMTEyLjQ2NTM3LDE5Mi4zMDM1MiAxMTEuNDIxNjUsMTkyLjI2ODMzIDExMC40MzgyNSwxOTEuOTUwMDMgQyAxMDMuOTE4NCwxODkuODM5NyAxMDUuNDc4MTksMTc5LjY0NDQ5IDExMS42NjM2MSwxNzguMjYxNTUgQyAxMTIuMDA0NzIsMTc4LjY5NTggMTEyLjE1NDYyLDE3OS43MzU0NyAxMTIuMjY3MjIsMTgwLjM5MDczIEMgMTEyLjMwNDUyLDE4MC42MDc3OSAxMTIuMTM3NTYsMTgwLjgzNzYgMTEyLjM3MDA1LDE4MS4wMDMxOCBDIDExMi43ODU0NywxODEuMjk5MDMgMTE0LjIxNjM2LDE4MS4wNDY2NSAxMTQuNjk1MzMsMTgwLjk1MTk3IEMgMTE2Ljk2MjUyLDE4MC41MDM3NyAxMTkuMjA3ODgsMTc5LjU2MzI1IDEyMS4xOTg0MSwxNzguNDAzMTMgQyAxMjUuNzg3MjUsMTc1LjcyODY3IDEzMS40ODAyOCwxNzIuNjE3NjUgMTM0LjM0OCwxNjcuOTczNTIgQyAxMzYuMTg1NjgsMTY0Ljk5NzQ5IDEzNi43MTU4NSwxNjAuNjY1MjggMTM0LjA0OTE4LDE1Ny45ODk3NSBDIDEzMi45MzAxOSwxNTYuODY3MDQgMTMxLjQyNzQyLDE1Ni4yMDIzMSAxMjkuOTI5OTQsMTU1Ljc1MDM1IEMgMTI1LjY5ODU4LDE1NC40NzMyOCAxMjEuNzYwMiwxNTUuMDUyMzMgMTE3LjUyMjEyLDE1NS44MzAzOCBDIDEwOS43NTUyMywxNTcuMjU2MjcgMTAyLjA3MjA4LDE1OS45Mzg4MyA5NS4zNjM1MywxNjQuMTQxMyBDIDkyLjA4NjkzLDE2Ni4xOTM4OCA4OC40MjM3MywxNjcuNzgxNzcgODUuMjc1ODEsMTcwLjAxMjggQyA4MC43OTgzNCwxNzMuMTg2MTMgNzYuNjY5MDIsMTc3LjAzNDU4IDcyLjUxMzM5LDE4MC42MTM0MiBDIDY3LjY0NDIzLDE4NC44MDY3NSA2My4wMjM2MSwxODkuMTU2ODIgNTguNDYxODQsMTkzLjY3OTk3IEMgNTYuMDE3NjQsMTk2LjEwMzQ4IDUzLjQ4MTk5LDE5OC40Njk4NCA1MS4yMzQ0MywyMDEuMDgwMTIgQyA0OS43OTA4OSwyMDIuNzU2NjMgNDguNjE5MDksMjA0LjU5MTEzIDQ3LjMwOTI0LDIwNi4zNjUzMiBDIDQ1LjI4MjE0LDIwOS4xMTEwMiA0My4yNDk1MywyMTEuNzcxMDQgNDEuMzIwMTQsMjE0LjU5MTYyIEMgMzkuNDc4MTYsMjE3LjI4NDQxIDM4LjEyOTE4LDIyMC4wNDIyNSAzNi42MzIyMiwyMjIuOTI3NjEgQyAzMy43MjQ1LDIyOC41MzIxOCAzMC45NjgzMywyMzQuNTIwMiAzMC4zMDU1NiwyNDAuODc4MTUgQyAyOS44OTE3MiwyNDQuODQ4MDkgMjkuOTY4MDYsMjQ5LjEyMzE2IDMyLjE2NTI2LDI1Mi42MDI5MyBDIDM0LjExNTkyLDI1NS42OTIyNSAzNy40ODQ3MiwyNTYuOTQ4NjQgNDAuODk0ODEsMjU3LjczNTYgQyA0OC40OTA1MywyNTkuNDg4NDkgNTYuMjE1NTIsMjU3LjUyMjkgNjMuNTU1MDksMjU1LjQzNDU0IEMgNjguNzIxNjYsMjUzLjk2NDQ4IDczLjQ1MDgsMjUxLjkxODg0IDc4LjMzOTk4LDI0OS43MjU2NiBDIDgyLjUxMDA2LDI0Ny44NTUwNCA4Ni41OTYzMSwyNDUuOTg3ODUgOTAuNTk3MjQsMjQzLjc2MzE5IEMgOTIuNjA3NTgsMjQyLjY0NTM4IDk0LjMwMTM1LDI0MS4wNjAwMyA5Ni4zMTY5MSwyMzkuOTYzNzUgQyAxMDAuNTM1NDksMjM3LjY2OTIxIDEwNC41Mzc5MSwyMzUuMDg2MjkgMTA4LjY5ODczLDIzMi42OTY2OCBDIDExMS45ODgwNiwyMzAuODA3NTcgMTE1LjgxODIsMjI4LjkxNDg2IDExOC41ODY4NywyMjYuMjg0MTMgQyAxMjAuMTYyMTEsMjI0Ljc4NzM3IDEyMS4xNzA0NywyMjIuNzI3NTIgMTIyLjQyMjUzLDIyMC45NzEyIEMgMTI1LjU4MjY1LDIxNi41MzgzOCAxMjguNjUxMzEsMjExLjYyNzI2IDEzMi4zODIwOSwyMDcuNjU2NTkgQyAxMzMuOTM2NjcsMjA2LjAwMjA1IDEzNi4yMjIxOSwyMDMuMjE1MzYgMTM4LjY2MDQyLDIwMy4wODM4NiBDIDE0MS4xMzg5OSwyMDIuOTUwMTkgMTQzLjU0NzQsMjA1LjQwMDk1IDE0NC43MjAzMSwyMDcuMzY0NyBDIDE0NS4wMjUzMSwyMDcuODc1MzUgMTQ1LjgzNjczLDIwOS4wMTc3MiAxNDUuNjQ4OCwyMDkuNjE3NzUgQyAxNDUuNDczNywyMTAuMTc2ODUgMTQ0LjMwMzQ2LDIxMC40NzQwMiAxNDMuODE3MjEsMjEwLjc1NDk2IEMgMTQyLjI3MDIzLDIxMS42NDg3OCAxNDEuMDA4NiwyMTIuNjE4NTggMTM5Ljc0NjgzLDIxMy44ODUzNSBDIDEzNC44ODA0NSwyMTguNzcxMDMgMTMxLjQ1MTY1LDIyNC44MjE3OSAxMjguMDMyNzgsMjMwLjc3OTk5IEMgMTI3LjAxNDM1LDIzMi41NTQ4NiAxMjQuNTU1OTYsMjM1LjU0NjA0IDEyNS4yNzMxNSwyMzcuNjYzMTggQyAxMjYuNTYzNDcsMjM3Ljk1NjQ4IDEyOC4xNzc4LDIzNy4wNzYyNSAxMjkuMjc1MzksMjM2LjM2MzU0IEMgMTMxLjgyODczLDIzNC43MDU1NiAxMzMuOTc4NzMsMjMyLjc3MjA5IDEzNi4zMjgxNCwyMzAuODY2MDggQyAxMzkuODEyMTMsMjI4LjAzOTYyIDE0Mi45NzgsMjI1LjA0MDg1IDE0Ni4yNTU4NCwyMjEuOTg5NzEgQyAxNDcuNzIwMDYsMjIwLjYyNjc3IDE0OS4zNDc1LDIxOS40NzkxNiAxNTAuNjc3MjksMjE3Ljk3MTIzIEMgMTUyLjUyNjU4LDIxNS44NzQyMSAxNTMuNTI3MjMsMjEzLjM0Mjc0IDE1NS4yMDA0NiwyMTEuMTY1OCBDIDE1Ni4wODk4NiwyMTAuMDA4NjcgMTU3LjM1MDU2LDIwOS4xNzI4NiAxNTguMzcxODIsMjA4LjEzNzEzIEMgMTU5LjkwNjUyLDIwNi41ODA2OCAxNjEuMjQxNzIsMjA0LjgwODM0IDE2Mi44Mjg4NSwyMDMuMzEwNjcgQyAxNjQuMDAxNzIsMjAyLjIwMzkyIDE2NS41MTg5MSwyMDEuMjI5MjUgMTY3LjE5NzY5LDIwMS4zNDU0NiBDIDE2OS43MTUwMSwyMDEuNTE5NzMgMTczLjQzMjQxLDIwNC4zNzgxOCAxNzIuNDE4MywyMDcuMTk5ODUgQyAxNzEuNjg0MDIsMjA5LjI0MjkxIDE2OS4zNjY1LDIxMC42ODYzMiAxNjcuODg5NTcsMjEyLjE3NjczIEMgMTY1LjQzODgsMjE0LjY0OTg3IDE2My40MjU1NywyMTcuMzkzNTUgMTYxLjQzMTY4LDIyMC4yMzM5NSBDIDE2MC43MDMyNiwyMjEuMjcxNjMgMTU5LjE4MjQ0LDIyMi44ODE2OSAxNTkuMDQwMjgsMjIzLjkwMzU2IEMgMTYwLjgyMTUxLDIyMy4xOTY4IDE2MS4yMzA5NSwyMjEuODQ2NDYgMTYyLjQwNTMyLDIyMC41MzMyOSBDIDE2My41ODMxOCwyMTkuMjE2MjEgMTY1LjI3OTk3LDIxNy45MjYwMyAxNjYuNjQxMTcsMjE2Ljc3NjA3IEMgMTY4LjQ2NDY1LDIxNS4yMzU1OCAxNzAuNjMxMDMsMjE0LjEzMTkzIDE3Mi41MTE0NSwyMTIuNjUyNTIgQyAxNzYuNzc5MzUsMjA5LjI5NDc2IDE4MC45NzMzOSwyMDUuNTczNiAxODUuNjc5MjEsMjAyLjgyMTk3IEMgMTg3LjE4MDc5LDIwMS45NDM5NiAxODkuMDEzOTUsMjAwLjc3NTk3IDE5MC44MDY3OCwyMDAuNzM3NzQgQyAxOTMuMDk2ODgsMjAwLjY4ODkgMTk2LjI1OTcyLDIwMy44Njk1NiAxOTYuMDkwMDYsMjA2LjE4Mjk4IEMgMTk1LjkyMzgsMjA4LjQ1MDE4IDE5My42ODE5OCwyMTAuMjIwNTUgMTkyLjA2NjU2LDIxMS41NDU5OCBDIDE4OS4yODIyNiwyMTMuODMwNDYgMTg3LjA1Mjk0LDIxNi42ODY5NSAxODUuMDIxNiwyMTkuNjQ1NjUgQyAxODQuMTE4MjQsMjIwLjk2MTQyIDE4My4wNDUxNiwyMjIuNjMxODIgMTgzLjM2NTA0LDIyNC4yNzEyNSBDIDE4NC4wNjUxNywyMjQuNjI0NDQgMTg0Ljc3MjM3LDIyNC4zNDczMiAxODUuNTYzNSwyMjQuMTc5MDEgQyAxODcuNDU5NTUsMjIzLjc3NTYyIDE4OS4zMjQ1OCwyMjIuODA1MTUgMTkxLjA1MDA1LDIyMS45NDY2MyBDIDE5Ni45NjMxMiwyMTkuMDA0NSAyMDAuMjAwNywyMTMuMzE1NDQgMjA0LjQzNDg0LDIwOC41MTU0NCBDIDIwNS45MDY4OSwyMDYuODQ2NjUgMjA3LjQyNjgyLDIwNC45MjE3NyAyMDkuMzU2MTcsMjAzLjc2MTA2IEMgMjEyLjMxMzU0LDIwMS45ODE4OCAyMTUuNzU1NDcsMjA0LjM1MzEyIDIxNy4zMjg5MywyMDYuOTM0NjEgQyAyMTcuNjI2NjcsMjA3LjQyMzEgMjE4LjU5OTE0LDIwOC43NDM1OCAyMTguNDkzOTEsMjA5LjI5NjA0IEMgMjE4LjQwMzYsMjA5Ljc3MDIxIDIxNi45MzAyNywyMTAuNDM5NDEgMjE2LjUwMTQyLDIxMC43NTUwOSBDIDIxNC42ODM3MywyMTIuMDkzMDggMjEyLjk5MDAzLDIxMy41MDQyNyAyMTEuNDMxNjYsMjE1LjE0MzA2IEMgMjA3LjIyMzUzLDIxOS41NjgzNiAyMDQuNTA4NzEsMjI1LjE0NTkgMjAxLjE0ODU0LDIzMC4xNzEyOCBDIDE5OS41Nzc1MywyMzIuNTIwODQgMTk3LjExMTc2LDIzNS41Mjk0NiAxOTcuMTMzODMsMjM4LjQ2NzE3IEMgMTk5LjA1NDUxLDIzOC4yMzI3OCAyMDEuMjg0ODcsMjM2LjUyMjU1IDIwMi45MTM2NSwyMzUuMzY3MjMgQyAyMDQuNDk3OTksMjM0LjI0MzQzIDIwNi4xODgsMjMzLjI1MjA3IDIwNy43MjAyNCwyMzIuMDU4MzggQyAyMDkuNTMwNzcsMjMwLjY0NzkxIDIxMS4xNzM0MywyMjkuMDE2NjcgMjEyLjg3NzIxLDIyNy40ODE3OCBDIDIxNi4xMDI1LDIyNC41NzYyMSAyMTkuMzQ4MjgsMjIxLjY5OTI2IDIyMi40ODIyLDIxOC42OTYxOSBDIDIyNC4zMjY4NiwyMTYuOTI4NTYgMjI1Ljk4OTc1LDIxNS4wMTI3NiAyMjcuOTUzNzgsMjEzLjM2NjA1IEMgMjMxLjM1MzkxLDIxMC41MTUyNyAyMzQuOTc5NzUsMjA4LjEyNjI4IDIzOC44NDc0LDIwNS45NzQyMSBDIDI0MS4zNTE5LDIwNC41ODA2NCAyNDMuNzE5ODMsMjAzLjEwMTM2IDI0Ni40OTE0NCwyMDIuMjY3NzggQyAyNTEuODA1MDIsMjAwLjY2OTY3IDI1OC4zNTI0MSwxOTkuMjUyMjEgMjYzLjU1MjY5LDIwMS45MDU5MiBDIDI2Ni40MTg2OSwyMDMuMzY4NDUgMjY5LjA0MjUsMjA3LjAzNTQgMjY3LjMzNzU5LDIxMC4yOTg3MSBDIDI2Ni41OTIyMiwyMDkuODc4NTQgMjY2LjMxMzExLDIwOC4yOTM4MSAyNjUuODIwNzIsMjA3LjM5MzM4IEMgMjY0Ljg3MjI1LDIwNS42NTg5MSAyNjMuMTY2MDksMjA0Ljc1MDg3IDI2MS4yMTI5LDIwNC42OTA2MyBDIDI1OC41NTM5NSwyMDQuNjA4NjEgMjU2LjExMDIyLDIwNS45NzM5NyAyNTMuNjc2NTksMjA2Ljg1NTU2IEMgMjUwLjkzMTE1LDIwNy44NTAxMSAyNDguODIwOTEsMjA5LjI5MzIzIDI0Ni4zMjMyNywyMTAuNzM1NzQgQyAyNDQuOTk2NTEsMjExLjUwMjAxIDI0My41Mjc4OSwyMTIuMDIwNTggMjQyLjMwNTIyLDIxMi45NjE3NCBDIDI0MS4yODQ1MiwyMTMuNzQ3NDMgMjQwLjQ5OTE5LDIxNC43ODI1NSAyMzkuNTI2MDEsMjE1LjYyMDg1IEMgMjM4LjQ4MTEsMjE2LjUyMDk1IDIzNy4yODA3LDIxNy4xOTg2OSAyMzYuMzAyNjMsMjE4LjE4MjI5IEMgMjM0LjA1NDA5LDIyMC40NDM1NCAyMzIuMjE4NywyMjMuMDg2NjYgMjMwLjA3NTksMjI1LjQ0MzY5IEMgMjI4Ljc2MjU3LDIyNi44ODgzMiAyMjcuODQwNiwyMjguNTg4NzkgMjI2LjY2Njc1LDIzMC4xMzc3OCBDIDIyNS4wMjA1MSwyMzIuMzEwMTQgMjIyLjY1MjYyLDIzNC4zNzAxNSAyMjIuOTI4NDMsMjM3LjMzNTUzIEMgMjIzLjcyMTIyLDIzNy40MjQwNiAyMjQuODA0ODMsMjM2Ljg3MTg1IDIyNS42MjAzMiwyMzYuNDk1MDkgQyAyMjcuNTUwOTYsMjM1LjYwMzEzIDIyOS40NTU4OSwyMzQuNTUyMzcgMjMxLjMxMTk5LDIzMy41MTQyOCBDIDIzNC4yMDAyNywyMzEuODk4OSAyMzcuMjIwMSwyMjkuOTU3MyAyMzkuNjk3MjgsMjI3Ljc1NDQ0IEMgMjQwLjkyMzI3LDIyNi42NjQyMSAyNDEuODc2NzksMjI1LjMxMTU0IDI0My4xMDE3LDIyNC4yMTczMSBDIDI0NC43MDE5OCwyMjIuNzg3NzUgMjQ2LjUyODksMjIxLjYzODI5IDI0OC4xMzg1OCwyMjAuMjEzNzggQyAyNTAuMDA1MDgsMjE4LjU2MjAxIDI1MS43ODE0NCwyMTYuNzc3ODQgMjUzLjgyMDMsMjE1LjMzMzA3IEMgMjU0Ljk4ODk3LDIxNC41MDQ5MyAyNTYuMzQzODgsMjEzLjc0MzkyIDI1Ny44MjQ2NCwyMTMuODI5OSBDIDI2MC4zOTc1LDIxMy45NzkzIDI2My4wNzUwNCwyMTcuMDE1MDcgMjYyLjcxMTA5LDIxOS42MjAzOSBDIDI2Mi41MjYwOSwyMjAuOTQ0NjQgMjYxLjU5NzYsMjIyLjEwNDA1IDI2MC45NjQ1MywyMjMuMjQ0OTkgQyAyNTkuNzA1ODcsMjI1LjUxMzM2IDI1OC40ODM3NCwyMjcuNzk4MzEgMjU3LjI0NjI1LDIzMC4wNzc4NiBDIDI1Ni42NDQzNCwyMzEuMTg2NjQgMjU1LjU5NzU1LDIzMi42OTMwNiAyNTUuNTg3NDYsMjMzLjkwNzIgQyAyNTYuNjk1NzQsMjM0LjM0MDg4IDI1OC4zOTEzNywyMzMuOTQ3MTggMjU5LjU2NjQxLDIzMy42MjA3NSBDIDI2MC44MTU0OCwyMzMuMjczNzUgMjYyLjE0MzY3LDIzMi44MzY3MiAyNjMuMTM0MTgsMjMxLjk2Njk0IEMgMjY0LjUyOTg3LDIzMC43NDEzNiAyNjUuMjU5MTksMjI4LjcwMjM3IDI2Ni4xNjE2NSwyMjcuMTEzNTYgQyAyNjcuMjcxMDMsMjI1LjE2MDQ1IDI2OC40NDU3OSwyMjMuMjQ3NjcgMjY5LjU1ODMxLDIyMS4yOTY4NyBDIDI3MC4zNzI4LDIxOS44Njg2NCAyNzEuMzA0NjIsMjE4LjUwMDc3IDI3Mi4wMzk1MiwyMTcuMDI4NzMgQyAyNzIuODQyMzksMjE1LjQyMDU0IDI3My40MzE5NywyMTMuNzE4NjMgMjc0LjMzODM1LDIxMi4xNjAzNyBDIDI3Ni43NDQ2OSwyMDguMDIzMzMgMjc5LjcxMDg1LDIwNC4yMDM5IDI4Mi4zMDA4NiwyMDAuMTgyNiBDIDI4OC4zMjE1MywxOTAuODM0NzkgMjk0LjQ1MzM1LDE4MS4zNDAxMyAzMDIuMDQwMjEsMTczLjE2MjE1IEMgMzA2LjI4ODU4LDE2OC41ODI3NyAzMDkuOTI3MzUsMTYxLjQ1MjQ1IDMxNy4xOTk0OCwxNjIuMDIxNTcgQyAzMTguMzg4MjUsMTYyLjExNDYgMzE5LjU1ODYzLDE2Mi4zOTczMiAzMjAuNjc0ODUsMTYyLjgxMjYzIEMgMzIyLjIxNDg1LDE2My4zODU2MiAzMjQuMjM1MDUsMTY0LjM4MTg0IDMyNS4wMzQ3NiwxNjUuODQyNTcgQyAzMjQuMjk1MjMsMTY3LjEwMTQ0IDMyMi4wODAwMywxNjcuODA5MTMgMzIwLjgwNTczLDE2OC41ODA2IEMgMzE4LjUxNDY3LDE2OS45Njc2MSAzMTYuNDQ2MTQsMTcxLjgxMjQ5IDMxNC43OTI0MywxNzMuOTE3NzIgQyAzMDYuMjE4NjQsMTg0LjgzMjQ2IDI5Ny43MjU2MiwxOTUuNzg5MjMgMjg5LjkyMzQ3LDIwNy4yNzQwMiBDIDI4Ny4wMTg1MSwyMTEuNTUwMTMgMjg0LjAwMTU5LDIxNS42MzUzNyAyODEuNDU0ODEsMjIwLjE1NTI5IEMgMjc5LjAwOTYzLDIyNC40OTQ5MiAyNzYuMjU0ODQsMjI4LjY3NDk4IDI3NC4yNzU0NiwyMzMuMjYyMjYgQyAyNzMuNjI1NTIsMjM0Ljc2ODUzIDI3Mi4zODE2NywyMzYuNjc3MjcgMjcyLjM3Njc3LDIzOC4yOTU2NSBDIDI3My4yNjYyOCwyMzguNTA3NDYgMjc0Ljg5NjU5LDIzNy42MTE2NyAyNzUuODQzODksMjM3LjE4MDIyIEMgMjc5LjE4OTk4LDIzNS42NTYyMiAyODEuODAzMSwyMzMuMzQ4MjUgMjg0LjM2ODgxLDIzMC43ODg5MiBDIDI4Ny41OTMyMSwyMjcuNTcyNTMgMjkxLjE1MjM0LDIyNC41NDI5MyAyOTQuNTM5MTUsMjIxLjQ4NzU5IEMgMjk1Ljk0MTIyLDIyMC4yMjI3NCAyOTcuNDU3ODksMjE5LjA0Nzg4IDI5OC43MzEzMSwyMTcuNjQ5MzEgQyAzMDEuMzgzOTUsMjE0LjczNTk4IDMwMy4yMzMzNCwyMTEuMTkyNSAzMDUuNzc2ODksMjA4LjIwNjg4IEMgMzA2Ljc2OTQ5LDIwNy4wNDE3NSAzMDguMDIzMDUsMjA2LjA3OTI0IDMwOS4yMTk0OSwyMDUuMTMzNCBDIDMxMC4wNjUxOCwyMDQuNDY0ODQgMzEwLjk2MTc0LDIwMy44Mzc2NCAzMTIuMDAyNjUsMjAzLjUxNjc4IEMgMzE0Ljg5NzMsMjAyLjYyNDUzIDMxNy42MTI3OSwyMDQuNDQyMzggMzE5LjI3NzU0LDIwNi42OTcyNCBDIDMxOS43NzQxMiwyMDcuMzY5ODUgMzIxLjEwMjk3LDIwOS4yMzc4NSAzMjAuODg1NTksMjEwLjEwNTU2IEMgMzIwLjc0MjM2LDIxMC42NzczIDMxOS42MzAyOCwyMTAuODQ1NTcgMzE5LjE0ODg1LDIxMS4wODEwMiBDIDMxNy42MTQwNywyMTEuODMxNjUgMzE2LjIwMzQ3LDIxMi41NDQzNiAzMTQuOTc4NTEsMjEzLjc2NzYxIEMgMzEwLjE5MDIzLDIxOC41NDkyMSAzMDYuNTM3MjYsMjI0LjY4MiAzMDIuODkzOTUsMjMwLjMzNzU2IEMgMzAxLjcxODE0LDIzMi4xNjI3OCAyOTkuMzg2NiwyMzQuODY4ODEgMzAwLjI0NzcsMjM3LjE3MzI0IEMgMzAxLjU1MjQ1LDIzNy41MTk3IDMwMy4zODI5MSwyMzYuNDUzNzkgMzA0LjU3ODI1LDIzNS44NTA2NCBDIDMwOC4zNTI2NywyMzMuOTQ2MTMgMzExLjY5NzczLDIzMC42ODg5MyAzMTQuNzY3MjMsMjI3LjgwOTkxIEMgMzE2LjQzNDQ3LDIyNi4yNDYxMyAzMTguMjU5NjksMjI0LjgxODA3IDMxOS44Njk0NSwyMjMuMjAwNDggQyAzMjIuMDU4MTEsMjIxLjAwMTE2IDMyNC4wMzY4OSwyMTguNjQwODUgMzI2LjM1OTkxLDIxNi41NjcgQyAzMzMuMDk0MDEsMjEwLjU1NTIgMzQxLjIwMDM1LDIwNC45ODY4MSAzNDkuOTMzNzksMjAyLjM4MTE4IEMgMzUzLjY4NjAzLDIwMS4yNjE2OSAzNTcuMTY5NzQsMjAwLjU2MjA1IDM2MS4wOTc5NCwyMDAuNjQ1MjcgQyAzNjIuODEyODksMjAwLjY4MTYgMzY0LjYwMDg1LDIwMC42OTI5MiAzNjYuMTg1NSwyMDEuNDMzMzMgQyAzNjguNzk3MDMsMjAyLjY1MzU2IDM3MS41MjczNSwyMDYuMDI4MDMgMzcwLjQzODI3LDIwOS4wMzk1MyBDIDM2OS45NDMwMiwyMDguODAzODUgMzY5LjY0MTI5LDIwOC4zMjA2NCAzNjkuMTY2MTksMjA3Ljg1OTU2IEMgMzY3LjgyNDQ4LDIwNi41NTc0NCAzNjYuNjcxNjQsMjA1LjI1MTA0IDM2NC43MzE3MywyMDQuOTMyMyBDIDM2MS43NjYxNCwyMDQuNDQ1MDMgMzU5LjM0MzU1LDIwNS45MTIgMzU2LjYzMzEsMjA2LjgxMjE0IEMgMzQ3LjE5MzY5LDIwOS45NDY5NCAzNDAuMDQ3NjgsMjE3LjA1NDI3IDMzMy42ODcwOCwyMjQuMzk3NjUgQyAzMzEuMzQxNzcsMjI3LjEwNTM1IDMyOC44OTE4NCwyMzAuMDAwNTQgMzI2LjkyOTQsMjMyLjk5ODM5IEMgMzI2LjIwOTk2LDIzNC4wOTc0MSAzMjUuMTc3MzcsMjM1Ljg2MjU1IDMyNS4yODMxMSwyMzcuMDk5MDEgQyAzMjYuODc0ODIsMjM3LjI1Mzk2IDMyOC41NDcyOCwyMzYuMzcyMDIgMzI5LjkxMjQ0LDIzNS41ODIyNSBDIDMzMi4wMDE2NCwyMzQuMzczNjIgMzM0LjAzNjg1LDIzMy4xODAxNiAzMzUuOTYzMDIsMjMxLjcxODg3IEMgMzQxLjAyMTc5LDIyNy44ODEwMiAzNDYuMjMwMDQsMjI0LjI5MTczIDM1MS4wODA4OCwyMjAuMTY5MDEgQyAzNTMuMTgwMjksMjE4LjM4NDczIDM1NC41NjkzOSwyMTUuOTg3NzkgMzU2LjgxMjI1LDIxNC4zNDEzNSBDIDM1OC4yMjU5MSwyMTMuMzAzNjEgMzYwLjAwMzE2LDIxMS40MjMwMSAzNjEuNzcyMiwyMTEuMTEzMjcgQyAzNjQuNjM1NjUsMjEwLjYxMTkxIDM2Ny4yMjM3OCwyMTQuMzA0NDcgMzY2Ljc1ODkxLDIxNi44NjE4IEMgMzY2LjMzMjE5LDIxOS4yMDkyNiAzNjQuNTY3MzksMjIxLjI4NzM4IDM2My4xMTQ1MSwyMjMuMDkzNjUgQyAzNjEuMDA2OTgsMjI1LjcxMzc5IDM1OS4wMDY5MiwyMjguMzU5MzQgMzU2Ljk5ODQyLDIzMS4wNTQwMyBDIDM1NS41OTkyMywyMzIuOTMxMjQgMzUzLjY3MDIsMjM1LjIyMTUyIDM1My45MjMyOSwyMzcuNzAwMTQgQyAzNTQuOTk2NTEsMjM3LjkyNTQ3IDM1Ni42MjE4MSwyMzcuMzY3MTYgMzU3LjY5NDgzLDIzNi45MTI1MiBDIDM2MC43MTM3OCwyMzUuNjMzMzggMzYzLjQ5MzIxLDIzMy4xNzcyOSAzNjYuMDEyMDUsMjMxLjEwOTg5IEMgMzY4LjkzMTA1LDIyOC43MTQwNSAzNzEuNTc2MzMsMjI2LjEzMDczIDM3NC4zMDUyNSwyMjMuNTMzNzYgQyAzNzUuODg4NjQsMjIyLjAyNjkyIDM3Ny42MTM4MywyMjAuNjQ5ODYgMzc5LjA0MDI4LDIxOC45ODUxNCBDIDM4Mi41NzI2LDIxNC44NjI3NyAzODUuNzY0MjUsMjEwLjQ3NTIzIDM4OS4zNzc2NCwyMDYuNDE0MDcgQyAzOTAuMzAxOTcsMjA1LjM3NTIgMzkxLjA4NjM0LDIwNC4yMDk5NyAzOTIuMTAzMTQsMjAzLjI1NDgxIEMgMzk0Ljk2NzQ4LDIwMC41NjQxMiAzOTguNzkyNzYsMjAwLjk4ODg3IDQwMS4yNzk4NCwyMDMuOTU2OTggQyA0MDEuNzc0OSwyMDQuNTQ3NzkgNDAyLjk5MjEsMjA2LjA2ODgxIDQwMi44MzI2OSwyMDYuODc3NTUgQyA0MDIuNzM5MDMsMjA3LjM1MjcyIDQwMi4xNjc1MiwyMDcuNjU5MTcgNDAxLjgyNTM3LDIwNy45NDgwNCBDIDQwMC44OTA2NCwyMDguNzM3MjQgMzk5Ljg1NjQ4LDIwOS4zNzg5NSAzOTguOTEwMjMsMjEwLjE1MDI4IEMgMzk3LjUxNjksMjExLjI4NjA2IDM5Ni41MjMxMSwyMTIuODEwMzYgMzk1LjM5ODc1LDIxNC4xOTM3NSBDIDM5NC4wODEyNiwyMTUuODE0NzcgMzkyLjYyMDMxLDIxNy4zNTE4MSAzOTEuNTgyNzksMjE5LjE3ODE5IEMgMzkwLjk1MDExLDIyMC4yOTE5IDM5MC4xOTIxNSwyMjIuMDQxNCAzOTAuNjI4MzQsMjIzLjI1MjkgQyAzOTEuNDk5MjQsMjIzLjM0NzY3IDM5Mi40Mjg3MSwyMjIuNzIzNzUgMzkzLjE3Njk5LDIyMi4xOTUwNyBDIDM5NS4wNzU1OCwyMjAuODUzNjcgMzk2LjMyNjM4LDIxOC45NjE5OSAzOTcuOTU1OTIsMjE3LjM1NTg4IEMgMzk5LjYyNTQ5LDIxNS43MTAzMSA0MDEuNzMxODksMjE0LjU3Mzc0IDQwMy41OTIxNiwyMTMuMTY2NTUgQyA0MDYuMDE4MDEsMjExLjMzMTUzIDQwOC4zMzI2OCwyMDkuMzM0OTkgNDEwLjgyODU5LDIwNy41OTIyOSBDIDQxMi44MjMxOCwyMDYuMTk5NjMgNDE1LjAwMzQ5LDIwNS4wMjU0NiA0MTcuMDc5MTQsMjAzLjc1NTMyIEMgNDIwLjIzNTc0LDIwMS44MjM3MiA0MjMuNzMwNjYsMjAxLjE5NDkyIDQyNi4yOTQ2MiwyMDQuNDQyOTggQyA0MjYuNjI0NjYsMjA0Ljg2MTA3IDQyNi45MTA5MywyMDUuMzE3MzQgNDI3LjEyMDI2LDIwNS44MDc5OSBDIDQyOC42MTA3NCwyMDkuMzAxNTEgNDI0LjYxNDI0LDIxMS40OTI5OCA0MjIuOTE5NTQsMjEzLjk5ODc4IEMgNDIxLjQwOTE0LDIxNi4yMzIwNSA0MjAuMTExNTQsMjE4LjYwMTMxIDQxOC42MTU1OCwyMjAuODM5NiBDIDQxNy41MzYzOCwyMjIuNDU0MzMgNDE2LjI2NTUyLDIyMy45MzM1NiA0MTUuMTc3OTUsMjI1LjU0NTc1IEMgNDEzLjk0MzUsMjI3LjM3NTY2IDQxMi45MTkzOCwyMjkuMzA1NjQgNDExLjgwODM4LDIzMS4yMDg0NyBDIDQxMC41OTAzNSwyMzMuMjk0NjEgNDA4LjMwMjIzLDIzNi4xODcwNSA0MDguODQ5ODQsMjM4LjcyMjc5IEMgNDEwLjA5ODksMjM4LjgyNTY1IDQxMS44MzI5MiwyMzcuMzk2ODQgNDEyLjg5MDc4LDIzNi42NDQ3NCBDIDQxNS45MDg0LDIzNC40OTkzMSA0MTguOTY4OTEsMjMyLjQ5ODMyIDQyMS43NjYzNiwyMzAuMDY3MTggQyA0MjMuMDQyMzIsMjI4Ljk1ODI5IDQyNC4zOTAyNywyMjcuOTE2NTEgNDI1LjQzNTM2LDIyNi41NzQ0MSBDIDQyNy42MTg5OSwyMjMuNzcwMTkgNDI5LjEyMzU3LDIyMC41OTc5IDQzMS41MjkzNywyMTcuOTMyNzYgQyA0MzcuMzAzNiwyMTEuNTM2MDMgNDQ0LjY5Mzg0LDIwNi43NDMyMiA0NTIuNjAwNzgsMjAzLjUwODkxIEMgNDU2LjYzMzkxLDIwMS44NTkxNyA0NjEuMzc5MDEsMjAwLjM5MzkxIDQ2NS43OTI1MywyMDAuNTI2NzcgQyA0NjcuMzA1MDMsMjAwLjU3MjMxIDQ2OS43ODkzNCwyMDAuOTc2MzQgNDcwLjgzMzIxLDIwMi4wNzI3IEMgNDcwLjMwNCwyMDIuNDMyMzYgNDY5LjMxNDE4LDIwMi41NTU3NSA0NjguNTQ5NzcsMjAyLjgwODc1IEMgNDY2LjAwMjksMjAzLjY1MTY5IDQ2My4xNTg1OCwyMDQuMDAyNDUgNDYwLjc4ODEsMjA1LjI4ODUzIEMgNDU2Ljk3MDMzLDIwNy4zNTk4MyA0NTIuODkzMTEsMjA5Ljk1MTIzIDQ0OS42NDk5MywyMTIuODQ4MDQgQyA0NDQuNDU3MDUsMjE3LjQ4NjMzIDQ0MC4zNDc2NiwyMjMuMTcyNzIgNDM2LjgxNTU1LDIyOS4xMjYyMSBDIDQzNC45MzMwNCwyMzIuMjk5MjUgNDMyLjcyODY1LDIzNS4xMjEzMSA0MzEuOTYxODIsMjM4LjgyMzA4IEMgNDMxLjY2NTk4LDI0MC4yNTEyMiA0MzEuNDI5NjMsMjQyLjIyMzQgNDMyLjgzNjc5LDI0My4xNjM5IEMgNDMzLjc3ODgsMjQzLjc5MzUxIDQzNS4wMTgyOCwyNDMuNjU0NDUgNDM2LjA0MDI5LDI0My4zMjEzOCBDIDQzOC4yMTMzMSwyNDIuNjEzMTggNDM5Ljk4MzM2LDI0MC45Njk4OCA0NDEuNzU3NzMsMjM5LjU5NTczIEMgNDQ1LjYyMTg5LDIzNi42MDMxNiA0NDguNzI5OTYsMjMzLjE1MTEzIDQ1Mi4wNjUxNSwyMjkuNjAyOTIgQyA0NTUuMTkyNjcsMjI2LjI3NTYzIDQ1OC42NDc1OCwyMjIuNjcxMjEgNDYwLjQ0NTUxLDIxOC4zOTIzNCBDIDQ2MS4zOTQ5NSwyMTYuMTMyNzcgNDYwLjQ4OTE1LDIxNC4wNDg0NSA0NjAuODUzNjUsMjExLjc1NTY3IEMgNDYxLjA5OTk4LDIxMC4yMDYyIDQ2Mi4xNjQ1MywyMDguOTI1MiA0NjMuNDE3OTEsMjA4LjA0MTY5IEMgNDYzLjg5MjQxLDIwNy43MDcyMSA0NjQuNDA4ODksMjA3LjQyNjE2IDQ2NC45NjA4OSwyMDcuMjQyNjMgQyA0NjguNjA1MDUsMjA2LjAzMSA0NzAuMzUzODcsMjA5LjYwOTQzIDQ3Mi44MDYyLDIxMS40MjAzMyBDIDQ3NC4yMDIzMSwyMTIuNDUxMjggNDc1Ljk1NjUzLDIxMi44NjY5IDQ3Ny42NjY0MSwyMTIuOTQ4MzYgQyA0NzkuNjM0NzUsMjEzLjA0MjE0IDQ4MS41MDc0OSwyMTIuNjM0IDQ4My4zMDk4NCwyMTEuODU5MTYgQyA0ODUuMDQxMjgsMjExLjExNDc5IDQ4Ny42NjE5NywyMDkuODM4MjcgNDg5LjM1ODQzLDIxMC4wMjE5MSBDIDQ4Ni42OTQ0MSwyMTMuODczNTMgNDgxLjkyNTAyLDIxNS42MDI3MyA0NzcuNDY2MDEsMjE2LjM1NTA5IEMgNDc1LjUwMjIzLDIxNi42ODY0MyA0NzIuNjE4MjMsMjE2LjAyNzE4IDQ3MS4wMzY4OSwyMTcuNDg1MjEgQyA0NzAuMDMyMDcsMjE4LjQxMTY3IDQ2OS42ODgzMywyMTkuOTYzMzUgNDY5LjE0Njk2LDIyMS4xNzMwMiBDIDQ2OC4yNjkzMiwyMjMuMTM0MDYgNDY3LjE4NDk1LDIyNC45OTY0OCA0NjUuODcwMzksMjI2LjY5Njc2IEMgNDYyLjY3ODU1LDIzMC44MjUxNiA0NTkuMDkyNDgsMjM0Ljc3MjUgNDU0LjkzNjkyLDIzNy45NjA1NSBDIDQ1MC44NjQ2NiwyNDEuMDg0NjkgNDQ2LjM1ODAyLDI0My40MTkgNDQxLjcyODY2LDI0NS41OTU4MSBDIDQzOS4zMDY3MiwyNDYuNzM0NjYgNDM3LjAxMjI5LDI0Ny4wMDQ3NiA0MzQuMzcxMzQsMjQ3LjE4MzYgQyA0MzEuNzY0NTYsMjQ3LjM2MDEyIDQyOC44Njg1OCwyNDcuMjQ5NCA0MjYuNzI2NTQsMjQ1LjU0OTI3IEMgNDI0Ljg3Mjc2LDI0NC4wNzc5MSA0MjMuNjY5MjMsMjQxLjYyODIgNDIzLjEyMDYzLDIzOS4zNjY5NSBDIDQyMi44MjE1NSwyMzguMTM0MTggNDIyLjgxMDM3LDIzNi40NzIyOSA0MjIuMTYyMDIsMjM1LjQzOTI4IEMgNDE5LjkxMjQ0LDIzNS40OTExNCA0MTcuNjY5NjUsMjM3LjkwMzczIDQxNi4wNjA4MywyMzkuMzIxMzUgQyA0MTMuNDgxODQsMjQxLjU5Mzg1IDQxMC42NjI2LDI0My44OTIyNSA0MDcuNTQzODMsMjQ1LjM3ODIgQyA0MDYuNDY2NTgsMjQ1Ljg5MTQ3IDQwNS4zMTAyMywyNDYuNDkxMDggNDA0LjExNTE4LDI0Ni42NTQzNCBDIDQwMi41NzM2NCwyNDYuODY0OTQgNDAxLjI2NTIsMjQ2LjAyNTcyIDQwMC4xODMzOSwyNDUuMDE0OCBDIDM5Ny45NDQ5LDI0Mi45MjMgMzk2LjcxMjY4LDI0MC4xMzU3NiAzOTcuMzM4MTUsMjM3LjA2NjE5IEMgMzk3Ljg2NzY4LDIzNC40Njc0NCAzOTkuMzU0MzIsMjMyLjE3NjY4IDQwMC42MzA4NCwyMjkuODk0NyBDIDQwMi43MzI5MiwyMjYuMTM2OTIgNDA0Ljg0NDksMjIyLjQyMDcyIDQwNy4zMjQzLDIxOC44OTgzMyBDIDQwOC43NjEyNSwyMTYuODU2OTIgNDEwLjkxMjAyLDIxNC43NzI1MyA0MTEuNzM2NDksMjEyLjQ1ODE0IEMgNDEwLjIxMDQ0LDIxMi40MzcxMyA0MDguNTA0MDQsMjEzLjU0MTc5IDQwNy4yNDc5OSwyMTQuNDA3NTkgQyA0MDQuODI1NTgsMjE2LjA3NzM2IDQwMi41MTcxOCwyMTcuNjI0NjQgNDAwLjQxMzk1LDIxOS42OTY4OSBDIDM5OC42MDkyLDIyMS40NzUwNCAzOTYuNDQ2NTUsMjIyLjYzNjQxIDM5NC41MzI5NCwyMjQuMjUyNjMgQyAzOTIuMjkwNDEsMjI2LjE0NjY0IDM5MC4zMjYyNywyMjguMzU5MTkgMzg4LjE3OTQ4LDIzMC4zNTUzIEMgMzg1LjM1MzMyLDIzMi45ODMxIDM4Mi4zNzYxOCwyMzUuMzk2MDYgMzc5LjgzMDc3LDIzOC4zMTY4NSBDIDM3OC4wMTQ0NCwyNDAuNDAxMDMgMzc2LjM1NDE1LDI0Mi41MzUwNSAzNzUuMzYyNzksMjQ1LjEzNTI3IEMgMzc1LjEwMjYsMjQ1LjgxNzczIDM3NC40NzUxNywyNDcuOTUwODEgMzczLjcxNDU0LDI0OC4xNDg1OCBDIDM3My4yOTc1NSwyNDguMjU3MDEgMzcyLjkzNjU5LDI0Ny44OTM0NyAzNzIuNjIzMywyNDcuNjc5MTkgQyAzNzEuNzM0NDgsMjQ3LjA3MTI3IDM3MC45MzYsMjQ2LjQ4NTg4IDM3MC4yNTY5NiwyNDUuNjM0NTMgQyAzNjcuNzE5ODMsMjQyLjQ1MzYgMzY4LjUyNDI0LDIzOS4yNzAwMiAzNjkuNzcwMywyMzUuNzYxOTYgQyAzNzAuMjExMSwyMzQuNTIwOTkgMzcxLjAzNDU4LDIzMi44Mjc5MiAzNzAuOTcwMzksMjMxLjU5MzI5IEMgMzY4LjM0ODQzLDIzMi4xODcwMiAzNjUuNzYwNywyMzUuMTg0NzIgMzYzLjgyNjk0LDIzNy4wMDA4NyBDIDM2Mi4wMTU5NCwyMzguNzAxNzIgMzYwLjI4MTI3LDI0MC41NTE2MiAzNTguMjU5NTIsMjQyLjAwNzQxIEMgMzU2LjU2MTc4LDI0My4yMjk4OSAzNTQuNjM5MDIsMjQ0LjEzNzI1IDM1Mi43OTAyNCwyNDUuMTA0NDIgQyAzNTEuNjIxMjYsMjQ1LjcxNTk2IDM1MC40MTQwNSwyNDYuMzQ5OTYgMzQ5LjA3OTQ3LDI0Ni40Nzg4OCBDIDM0Ni4zMTg5NSwyNDYuNzQ1NTcgMzQzLjg0MzA5LDI0NC44MDAxNyAzNDIuOTcsMjQyLjI1NDU1IEMgMzQyLjMwNjY0LDI0MC4zMjA0NCAzNDIuNTU5MzksMjM4LjIwNDI3IDM0Mi45ODUwMSwyMzYuMjQ3OTkgQyAzNDMuMjQyMDYsMjM1LjA2NjQ3IDM0My44NDM3NCwyMzMuMzkyOTcgMzQzLjQ0OTAzLDIzMi4yODgyNyBDIDM0MS4yNDE2NCwyMzEuOTk3ODUgMzM4Ljg1OTMyLDIzNC4yNDU2NSAzMzcuMjExODMsMjM1LjUxNDM3IEMgMzMzLjA3MzQ5LDIzOC43MDEyNyAzMjguOTQzMTQsMjQxLjc1Mzc5IDMyNC40Mzk2NSwyNDQuNDAzNjkgQyAzMjIuMjkxNDYsMjQ1LjY2NzcxIDMyMC4wNDg1OSwyNDcuMTA3MTkgMzE3LjUyODk4LDI0NS45MzI4IEMgMzE1LjE3NTM5LDI0NC44MzU3OSAzMTMuNjkwNywyNDIuNDI0MTkgMzEyLjk3ODE3LDI0MC4wMTI2MiBDIDMxMi41NjI3LDIzOC42MDY0NSAzMTIuMzk3ODMsMjM2LjQzMDM2IDMxMS4yNjI1MSwyMzUuNDczMjQgQyAzMDkuNjI2MjgsMjM1LjgyNzYyIDMwOC4yMjU3OCwyMzcuNTgyMzggMzA2LjkzMzAyLDIzOC42MjAxMiBDIDMwNC43MjM4MiwyNDAuMzkzNTIgMzAyLjQzNzksMjQyLjE0MDc5IDMwMC4xNTQxNCwyNDMuODE3NzggQyAyOTguNzM2NjUsMjQ0Ljg1ODY1IDI5Ny4xMzc2NywyNDYuMDY5MTQgMjk1LjQxMjU2LDI0Ni41MjM4MyBDIDI5Mi4xNzgxOSwyNDcuMzc2MzIgMjg3Ljk4OTksMjQ0LjU3MjE0IDI4Ny40MDQ5NiwyNDEuMzA4ODcgQyAyODcuMDczOTcsMjM5LjQ2MjM2IDI4Ny43OTE0NywyMzcuNTY4MjYgMjg4LjQ1MTksMjM1Ljg3NjIgQyAyODguODczMDksMjM0Ljc5NzA5IDI4OS40OTM1MiwyMzMuNDIzMjQgMjg5LjE1NDc1LDIzMi4zMTQxNCBDIDI4OC40NTA1MiwyMzIuMTU3OTggMjg4LjA5NjU5LDIzMi41MDAxMiAyODcuNDI0MDMsMjMyLjgxNDcyIEMgMjg1Ljg0MjI0LDIzMy41NTQ2MyAyODQuNTEyLDIzNC44MjM3NCAyODMuMjgxMTQsMjM2LjAzODU4IEMgMjgxLjA5MzA5LDIzOC4xOTgxNSAyNzguODcyMDQsMjQwLjE2MDgzIDI3Ni41NjEyLDI0Mi4xODUxOSBDIDI3NC45MDA2MiwyNDMuNjM5OSAyNzMuMjE0OTUsMjQ1LjI1Mzk3IDI3MS4xNDUzNiwyNDYuMTA5OCBDIDI2Ny42NzI1MywyNDcuNTQ1OSAyNjMuNTQ3MiwyNDUuMTY1NTggMjYyLjEyODIzLDI0MS44NTg2OSBDIDI2MS4yMzEzMywyMzkuNzY4NDcgMjYxLjczMTI1LDIzNy41OTcwNSAyNjEuMzAxNDYsMjM1LjUwMTIgQyAyNjAuMzI2NDksMjM1LjM4MDk5IDI1OC43MzMyOSwyMzYuMTAyMTEgMjU3LjcwOTA3LDIzNi40NzQ0NCBDIDI1Mi40MTYyLDIzOC4zOTg1MSAyNDkuMjk0MTksMjQzLjY1ODcgMjQ2LjgwMDM0LDI0OC40MTY4MiBDIDI0NS4zMDk1MiwyNTEuMjYxMjIgMjQzLjU4MTI2LDI1My45MjkgMjQxLjkzMjExLDI1Ni42Nzk4IEMgMjM5LjA0NjcsMjYxLjQ5MjcxIDIzNi4xMDgyNCwyNjYuMjE3MSAyMzIuNjM3MjMsMjcwLjY0NDU1IEMgMjMxLjM3MTA4LDI3Mi4yNTk1OCAyMjkuOTE3NjIsMjczLjcwNTEyIDIyOC41OTI0OCwyNzUuMjY4OSBDIDIyNi43Nzg4MiwyNzcuNDA5MTcgMjI1LjE0NzY3LDI3OS42Njk2OCAyMjMuMTkwNywyODEuNjkwMDQgQyAyMTkuOTYwOSwyODUuMDI0NDQgMjE2LjE3NDIxLDI4Ny43ODAzOCAyMTIuNzMxODUsMjkwLjg4ODEzIEMgMjA4LjI2Mjk4LDI5NC45MjI2MiAyMDIuNDI5NjcsMjk3LjczMjgyIDE5Ni41OTAzLDI5OS4xNDk3NSBDIDE5My40OTE3LDI5OS45MDE2MiAxODkuOTgwMjksMzAwLjAyMDE5IDE4Ny41NjIyNSwyOTcuNTk1ODUgQyAxODUuMjY3MDMsMjk1LjI5NDY0IDE4NS40OTQ1LDI5Mi4yMzQ4OCAxODYuMTMzLDI4OS4yOTk0MiBDIDE4Ny41MDQ2LDI4Mi45OTM2IDE5MS4xOTM4MywyNzguNTY4ODQgMTk1LjE5Mjc0LDI3My43MTgzMSBDIDE5OS4wODM4MywyNjguOTk4NTYgMjAzLjcwMTk5LDI2NC41OTM2IDIwOC41NzIxOSwyNjAuODcwOCBDIDIxMC43MTYzMywyNTkuMjMxODEgMjEzLjAzMTk2LDI1Ny44MzY0OSAyMTUuMjUwOSwyNTYuMzA1NTQgQyAyMTguMzE3NCwyNTQuMTg5ODEgMjIxLjM0NTI0LDI1MS45MDYwOCAyMjQuNTQ3ODEsMjUwLjAwMDgyIEMgMjI2LjE0MzIsMjQ5LjA1MTY5IDIyNy45MDU1NSwyNDguNDkwMjYgMjI5LjU4MjExLDI0Ny43MTM1NyBDIDIzMS4xMjAzNywyNDcuMDAwOTYgMjMyLjQ5ODE2LDI0Ni4wMDcwOCAyMzMuOTczODEsMjQ1LjE4MDUyIEMgMjM1LjY0NzksMjQ0LjI0MjgxIDIzNy41NjUwOSwyNDMuMzcwNTEgMjM5LjA0MTk5LDI0Mi4xMzY1MiBDIDI0MC40MjE1NCwyNDAuOTgzODYgMjQwLjgyOTI0LDIzOS4xNTQ1OCAyNDEuNjA1NDMsMjM3LjYwODAyIEMgMjQyLjk3Mjg4LDIzNC44ODMzOCAyNDQuNTk0NCwyMzIuMzUxOTcgMjQ1Ljg5NTI3LDIyOS41NzQ2MSBDIDI0Ni40NjY5NiwyMjguMzU0MDUgMjQ3LjY0OTE5LDIyNi4zNTg0MiAyNDcuMzcyMTYsMjI1LjExMjEyIFogTSAyMzQuMzQxNTQsMjQ4Ljc4MzQgQyAyMzMuMzI4OTcsMjQ4LjYyNjMzIDIzMi4wNDQ0MSwyNDkuNTg3ODcgMjMxLjEyODkxLDI1MC4xMzM1OCBDIDIyOC43NTc1OSwyNTEuNTQ3MDkgMjI2LjQ4MzcyLDI1My4wMTEwNCAyMjQuMTgwNTEsMjU0LjUyOTQ5IEMgMjIxLjUxODg3LDI1Ni4yODQyNSAyMTguNjkxNTksMjU3LjgyNzU2IDIxNi4xMzk3OCwyNTkuNzQ0NDkgQyAyMTEuNzQyNCwyNjMuMDQ3ODMgMjA3LjgxNDI1LDI2Ni45NDIwMiAyMDQuMDI5NjIsMjcwLjkxOTY4IEMgMjAxLjkwMjk3LDI3My4xNTQ4MSAxOTkuNjk1MzUsMjc1LjM3ODA3IDE5Ny43NTE2MywyNzcuNzc1OTkgQyAxOTUuNTY2MzQsMjgwLjQ3MTk0IDE5My41MjE4NiwyODQuMTMwNjcgMTkyLjM4NzMyLDI4Ny40MTIzMSBDIDE5Mi4xMTA5LDI4OC4yMTE4NCAxOTEuNDUyOTUsMjkwLjM2MjQ3IDE5Mi4wNzE5NywyOTEuMDkxMDQgQyAxOTIuNjY1NDksMjkxLjc4OTYgMTk0LjkzNjU4LDI5MS41Njg5NSAxOTUuNzU2NDgsMjkxLjQ0MzU5IEMgMTk3LjI5OTE2LDI5MS4yMDc3MyAxOTguNTczNTEsMjkwLjM4Mzg2IDE5OS44ODk1MywyODkuNjAyMTEgQyAyMDEuNzg5OTIsMjg4LjQ3MzI0IDIwMy42MzM1NCwyODcuMzI1ODIgMjA1LjQyMjIyLDI4Ni4wMjQwMSBDIDIxMy4zMzY2OCwyODAuMjYzODMgMjE5LjQyMzU4LDI3Mi40NjIyMiAyMjUuMDY3MTMsMjY0LjU1NTk0IEMgMjI2LjI1Njg3LDI2Mi44ODkxOCAyMjcuMTYxMywyNjEuMDQ0MzMgMjI4LjM4MTAxLDI1OS4zOTgyOSBDIDIzMC4wNzYxMiwyNTcuMTEwNjYgMjMxLjc1MjMyLDI1NC44Mjg5NCAyMzMuMzMxMTYsMjUyLjQ1Njg3IEMgMjM0LjAwNTY4LDI1MS40NDM0NiAyMzQuNzgzMDIsMjQ5Ljk0Njk3IDIzNC4zNDE1NCwyNDguNzgzNCBaIiAvPg0KPHBhdGggaWQ9Imluay0wMyIgZD0iTSAzMTYuODMxODcsMTk0LjQ0NjgzIEMgMzE3LjA5NTY2LDE5My4wNzAzOCAzMTcuNzc2MjEsMTkxLjg1MjA1IDMxOC40ODA1NSwxOTAuNjU4NDQgQyAzMTkuODY5NTQsMTg4LjMwNDYgMzIxLjU1OTEzLDE4NS42NTAxNyAzMjQuNTQ4MywxODUuMzQ1NTkgQyAzMjcuMTk3OTgsMTg1LjA3NTYgMzI5LjkwOTg0LDE4Ni45MDU0OSAzMzEuMzU5NjgsMTg5LjAxOTU5IEMgMzMxLjczNjU3LDE4OS41NjkxNSAzMzIuNTUyNTgsMTkwLjY3NTUyIDMzMi4zODMwOSwxOTEuMzY5MjIgQyAzMzIuMjY1NjcsMTkxLjg0OTggMzMxLjcxOTE5LDE5Mi4xMjg4NSAzMzEuMzUxNDcsMTkyLjM5OTg2IEMgMzMwLjI4Njc2LDE5My4xODQ1MiAzMjkuMTA1MjksMTkzLjc2MDQyIDMyOC4wMTk3NCwxOTQuNTEwNjMgQyAzMjUuNzI5NDEsMTk2LjA5MzQ2IDMyMy45Njc3LDE5OC4zNzYwNCAzMjEuNDUyNjUsMTk5LjY1MDQ2IEMgMzE5Ljc5OTY1LDIwMC40ODgwNyAzMTguMTEyNjQsMjAwLjE5NDczIDMxNy4yNTA2LDE5OC40NDI0OCBDIDMxNy4wMTcwNiwxOTcuOTY3NzcgMzE2Ljg2OTg3LDE5Ny40NTI0MiAzMTYuNzg1MjEsMTk2LjkzMTI5IEMgMzE2LjY1MTgsMTk2LjExMDA0IDMxNi42NzU0NCwxOTUuMjYzMDkgMzE2LjgzMTg3LDE5NC40NDY4MyBaIiAvPg0KPHBhdGggaWQ9Imluay0wNCIgZD0iTSAxNTYuODE3NTgsMTkwLjU1MDM0IEMgMTU2LjcxNTcyLDE5MS4zOTIzIDE1NC45Njg3NSwxOTIuNTA5MzcgMTU0LjMxNTg5LDE5Mi45NzA0OCBDIDE1MS44MTQ3NCwxOTQuNzM3MDUgMTQ5LjYzNDgyLDE5Ni42MDE5NyAxNDcuMzU1ODksMTk4LjYzOTAyIEMgMTQ2Ljc1ODkzLDE5OS4xNzI2MiAxNDUuMjY1OTYsMjAwLjU5MTAyIDE0NC40MTc1LDIwMC4zNzg4NSBDIDE0Mi4yMzIyOCwxOTkuODMyNDEgMTQxLjg1NTMsMTk2LjUzNjQ0IDE0Mi4yMTc4MywxOTQuODAxNDIgQyAxNDMuMjI0MzcsMTg5Ljk4NDIgMTQ4LjY3ODY0LDE4Mi40ODY5OSAxNTMuOTI3NDEsMTg2Ljc0NyBDIDE1NC44NTcwMywxODcuNTAxNSAxNTUuNTU0OSwxODguMzc4NDUgMTU2LjIyNzExLDE4OS4zNTg0OSBDIDE1Ni40NjEyMiwxODkuNjk5OCAxNTYuODcxOTQsMTkwLjEwMTA2IDE1Ni44MTc1OCwxOTAuNTUwMzQgWiIgLz4NCjxwYXRoIGlkPSJpbmstMDUiIGQ9Ik0gMjI1LjMxODEyLDE4NS43MzU3NSBDIDIyNi4wMDk0LDE4Ni4xMTM4OSAyMjYuNjczMTEsMTg2LjU2MzQyIDIyNy4yNzc5OCwxODcuMDY4NDcgQyAyMjcuNzI1NTEsMTg3LjQ0MjE2IDIyOC4xNDY3NSwxODcuODU2MjUgMjI4LjQ4MzkyLDE4OC4zMzM5NCBDIDIzMC45OTM5NSwxOTEuODkgMjI1LjM0ODUyLDE5My44OTgwOCAyMjMuMjUyNTUsMTk1Ljc0MzYyIEMgMjIxLjg5MiwxOTYuOTQxNiAyMjAuNTAzMzksMTk4LjE3NzQ1IDIxOC45NzA5MSwxOTkuMTUyNzUgQyAyMTguNDg3ODQsMTk5LjQ2MDE5IDIxNy45MDEwMywyMDAuMDMxMTMgMjE3LjI4NTIsMTk5Ljg5ODU5IEMgMjE1LjE4OTIxLDE5OS40NDc0NyAyMTQuNzc4OSwxOTYuMDc4ODggMjE1LjAxOTk5LDE5NC40MzU2NCBDIDIxNS4yOTkzMiwxOTIuNTMxNzYgMjE2LjI5NTksMTkwLjkwMjY0IDIxNy4zNjc1OSwxODkuMzQ0NzQgQyAyMTkuMjcyNzYsMTg2LjU3NTIzIDIyMS43NTYzMiwxODMuNzg3NCAyMjUuMzE4MTIsMTg1LjczNTc1IFoiIC8+DQo8L2c+PGcgaWQ9ImNhc2EiPjxwYXRoIGlkPSJwdWVydGEiIGQ9Ik0gNTEyLjYxMjY5LDEzMi43Nzk4MSBDIDUxMi42MTI2OSwxMjcuMDM0MDggNTE3LjI3MDUyLDEyMi4zNzYyNSA1MjMuMDE2MjUsMTIyLjM3NjI1IEwgNTY1LjUyMDg5LDEyMi4zNzYyNSBDIDU3MS4yNjY2MiwxMjIuMzc2MjUgNTc1LjkyNDQ1LDEyNy4wMzQwOCA1NzUuOTI0NDUsMTMyLjc3OTgxIEwgNTc1LjkyNDQ1LDIxOS4wMjU1NyBDIDU3NS45MjQ0NSwyMjQuNzcxMyA1NzEuMjY2NjIsMjI5LjQyOTE0IDU2NS41MjA4OSwyMjkuNDI5MTQgTCA1MjMuMDE2MjUsMjI5LjQyOTE0IEMgNTE3LjI3MDUyLDIyOS40MjkxNCA1MTIuNjEyNjksMjI0Ljc3MTMgNTEyLjYxMjY5LDIxOS4wMjU1NyBMIDUxMi42MTI2OSwxMzIuNzc5ODEgWiIgLz4NCjxwYXRoIGlkPSJ2ZW50YW5hIiBkPSJNIDQxMC44MTUxNywxMjguNDEzNzEgQyA0MTAuODE1MTcsMTI1LjI1ODY1IDQxMy4zNzI4NSwxMjIuNzAwOTYgNDE2LjUyNzkxLDEyMi43MDA5NiBMIDQ2NC42NjI3MywxMjIuNzAwOTYgQyA0NjcuODE3NzksMTIyLjcwMDk2IDQ3MC4zNzU0NywxMjUuMjU4NjUgNDcwLjM3NTQ3LDEyOC40MTM3MSBMIDQ3MC4zNzU0NywxNzcuMzI3NTggQyA0NzAuMzc1NDcsMTgwLjQ4MjY0IDQ2Ny44MTc3OSwxODMuMDQwMzIgNDY0LjY2MjczLDE4My4wNDAzMiBMIDQxNi41Mjc5MSwxODMuMDQwMzIgQyA0MTMuMzcyODUsMTgzLjA0MDMyIDQxMC44MTUxNywxODAuNDgyNjQgNDEwLjgxNTE3LDE3Ny4zMjc1OCBMIDQxMC44MTUxNywxMjguNDEzNzEgWiIgLz4NCjxwYXRoIGlkPSJ0ZWNobyIgZD0iTSAzNjMuMDUzMjksMTA4LjUxODgxIEMgMzU2Ljk2ODIyLDEwOC41MTg4MSAzNTUuMDE1OTksMTAwLjMyNTgxIDM2MC40NDcyLDk3LjU4MTcxIEwgNDc5LjM3MTg5LDM3LjQ5NTMzIEMgNDg3LjcyMDc0LDMzLjI3NzEgNDk3LjU3NDEyLDMzLjI2MjQyIDUwNS45MzU1LDM3LjQ1NTc2IEwgNjI1Ljg4MTYzLDk3LjYxMDMyIEMgNjMxLjMxMTIzLDEwMC4zMzMzMyA2MjkuMzczNjcsMTA4LjUxODgxIDYyMy4yOTk1MiwxMDguNTE4ODEgTCAzNjMuMDUzMjksMTA4LjUxODgxIFoiIC8+DQo8cGF0aCBpZD0iY2hpbWVuZWEiIGQ9Ik0gNTU0Ljc4MDE0LDI0LjY5OTcgQyA1NTQuNzgwMTQsMjIuNDkwNTYgNTU2LjU3MSwyMC42OTk3IDU1OC43ODAxNCwyMC42OTk3IEwgNTg3LjM0MzgzLDIwLjY5OTcgQyA1ODkuNTUyOTUsMjAuNjk5NyA1OTEuMzQzOCwyMi40OTA1NSA1OTEuMzQzOCwyNC42OTk2OCBMIDU5MS4zNDM4LDYxLjk2NDY1IEMgNTkxLjM0MzgsNjIuOTU5MjEgNTkwLjI5NzQxLDYzLjYwNjI4IDU4OS40MDc2Myw2My4xNjE5NSBMIDU1Ni42NTY2Miw0Ni44MDY5NSBDIDU1NS41MDY2OSw0Ni4yMzI3IDU1NC43ODAxNCw0NS4wNTc3OSA1NTQuNzgwMTQsNDMuNzcyNDUgTCA1NTQuNzgwMTQsMjQuNjk5NyBaIiAvPg0KPC9nPjwvc3ZnPg==" alt="Barraca Cirigliano"><p>Sistema de gestión</p></div>
+    <nav class="menu" aria-label="Menú principal">
+      <span aria-disabled="true">Inicio</span><span aria-disabled="true">Productos</span><span aria-disabled="true">Movimientos</span><span aria-disabled="true">Existencias</span>
+      <button type="button" id="menu-sales" aria-current="page">Ventas</button>
+      <span aria-disabled="true">Pedidos</span><span aria-disabled="true">Reportes</span><span aria-disabled="true">Pedidos a proveedores</span><span aria-disabled="true">Asistente IA</span>
+    </nav>
+    <footer><span>San Ramón, Canelones</span><span>ACT25 · Sprint 5<br>Sesión de demostración</span></footer>
+  </aside>
+  <div class="shell">
+    <header class="header"><span class="prototype">Prototipo · Datos ficticios</span><div class="user"><span>Usuario de demostración</span><span class="avatar" aria-hidden="true">UD</span></div></header>
+    <main><a href="index.html" style="display:inline-block;color:#066b65;font-weight:bold;margin-bottom:16px">← Volver al menú</a>
+      <p class="breadcrumb">Ventas / <span id="breadcrumb-detail">Ventas</span></p>
+      <h1 id="page-title">Ventas</h1>
+      <p class="intro" id="page-intro">Prepará ventas y alterná entre ellas sin perder la información.</p>
+      <div id="home"></div>
+      <section id="workspace" hidden aria-label="Ventas abiertas">
+        <div class="toolbar"><div id="tabs" class="tabs" role="tablist" aria-label="Ventas abiertas"></div><button type="button" id="new-sale">+ Nueva venta</button></div>
+        <p id="limit" class="limit"></p>
+        <div id="sale-panel" role="tabpanel" tabindex="0"></div>
+      </section>
+      <p class="help" style="margin-top:24px">Demostración sin conexión. Los datos se conservan solo mientras esta página está abierta y se restablecen al recargar.</p>
+    </main>
+  </div>
+  <dialog id="selector" aria-labelledby="selector-title" aria-describedby="selector-help">
+    <div class="dialog-heading"><div><h2 id="selector-title">Agregar productos</h2><p id="selector-help" class="help">Cada producto se agrega inmediatamente. Podés seguir buscando sin cerrar el selector.</p></div><button type="button" id="close-selector">Cerrar selector</button></div>
+    <div class="selector-layout">
+      <section class="catalog" aria-label="Catálogo de productos activos">
+        <form id="search-form" class="search"><div class="field"><label for="search">Buscar por nombre o identificador</label><input id="search" type="search" placeholder="Ej.: arena, cemento o PRD-0101" autocomplete="off"></div><button type="submit" class="primary">Buscar</button></form>
+        <div class="catalog-scroll" tabindex="0" role="region" aria-label="Resultados del catálogo"><table id="catalog-table"><caption class="sr-only">Productos activos, precios y disponibilidad actual</caption><thead id="catalog-head"></thead><tbody id="catalog-body"></tbody></table></div>
+        <nav id="pagination" class="pagination" aria-label="Páginas del catálogo"></nav>
+      </section>
+      <aside class="basket" aria-labelledby="basket-title"><div class="basket-head"><h3 id="basket-title"></h3><p id="basket-count" class="help"></p></div><div id="basket-items" class="basket-items" tabindex="0" role="region" aria-label="Productos agregados a la venta"></div><div class="basket-total"><span>Total de la venta</span><strong id="basket-total"></strong><p class="help">Los productos ya están en la venta. Cerrá el selector para editar cantidades o continuar.</p></div></aside>
+    </div>
+    <p id="selector-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title" aria-describedby="cancel-description"><h2 id="cancel-title">¿Cancelar esta venta?</h2><p id="cancel-description"></p><div class="dialog-actions"><button type="button" id="keep-sale" autofocus>Seguir preparando</button><button type="button" id="discard-sale" class="danger-fill">Sí, cancelar venta</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>Activá JavaScript en el navegador para utilizar este prototipo.</p></noscript>
+  <script>
+    'use strict';
+
+    // 1. Catálogo ficticio. Precio en pesos, stock en la unidad indicada.
+    // Ningún dato proviene del cliente. Los dos productos inactivos no se ofrecen.
+    const catalogSeed = [
+      [101,'Cemento pórtland · bolsa 25 kg','bolsa',false,245,120,20],
+      [102,'Cemento de albañilería · bolsa 25 kg','bolsa',false,215,80,12],
+      [103,'Cal hidratada · bolsa 20 kg','bolsa',false,195,64,10],
+      [104,'Arena terciada','m³',true,1850,8,2],
+      [105,'Arena gruesa','m³',true,1720,12.5,1.5],
+      [106,'Pedregullo lavado','m³',true,2180,7,2],
+      [107,'Balasto natural','m³',true,1390,10,0],
+      [108,'Piedra partida','m³',true,2350,3,2.5],
+      [109,'Ladrillo de campo','un',false,17,2500,500],
+      [110,'Ladrillo hueco 12 × 18 × 25 cm','un',false,46,480,80],
+      [111,'Bloque de hormigón 12 cm','un',false,59,320,40],
+      [112,'Bloque de hormigón 20 cm','un',false,79,150,20],
+      [113,'Varilla de hierro 8 mm · 6 m','un',false,315,60,10],
+      [114,'Varilla de hierro 10 mm · 6 m','un',false,485,40,8],
+      [115,'Varilla de hierro 12 mm · 6 m','un',false,695,24,6],
+      [116,'Malla electrosoldada 15 × 15 cm','un',false,1890,12,4],
+      [117,'Alambre recocido','kg',true,128,35,5],
+      [118,'Clavo para madera 2 pulgadas','kg',true,165,22,2],
+      [119,'Clavo para madera 3 pulgadas','kg',true,158,18,3],
+      [120,'Tornillo para yeso · caja 100 un','caja',false,189,20,4],
+      [121,'Tabla de pino 1 × 6 pulgadas','m',true,145,75,12],
+      [122,'Tirante de pino 2 × 4 pulgadas','m',true,245,60,10],
+      [123,'Placa OSB 11 mm · 1,22 × 2,44 m','un',false,1290,16,4],
+      [124,'Placa de yeso 12,5 mm','un',false,465,36,6],
+      [125,'Perfil montante 69 mm · 2,60 m','un',false,215,50,10],
+      [126,'Chapa galvanizada trapezoidal 3 m','un',false,1590,18,6],
+      [127,'Membrana asfáltica · rollo 10 m²','rollo',false,1895,9,3],
+      [128,'Aislante térmico aluminizado','m²',true,125,40,5],
+      [129,'Cerámica gris 45 × 45 · caja 2 m²','caja',false,690,30,10],
+      [130,'Adhesivo para cerámica · bolsa 25 kg','bolsa',false,325,45,5],
+      [131,'Pintura látex interior 20 L','un',false,2490,20,4],
+      [132,'Pintura látex exterior 20 L','un',false,3290,10,8],
+      [133,'Esmalte sintético blanco 1 L','un',false,490,14,2],
+      [134,'Aguarrás mineral','L',true,185,30,5],
+      [135,'Sellador acrílico · balde 5 L','un',false,790,8,8],
+      [136,'Rodillo de lana 23 cm','un',false,265,24,0],
+      [137,'Pincel de cerda 2 pulgadas','un',false,119,30,5],
+      [138,'Caño PVC 110 mm · 3 m','un',false,590,22,7],
+      [139,'Codo PVC 110 mm · 90°','un',false,145,35,5],
+      [140,'Caño termofusión 20 mm · 4 m','un',false,179,40,8],
+      [141,'Cable unipolar 2,5 mm²','m',true,39.5,250,50],
+      [142,'Cable unipolar 4 mm²','m',true,62.75,150,30],
+      [143,'Caño corrugado 20 mm','m',true,24,100,10],
+      [144,'Tomacorriente doble embutir','un',false,159,18,3],
+      [145,'Carretilla de obra 65 L','un',false,2490,3,2],
+      [146,'Pala de punta con cabo','un',false,690,8,2],
+      [147,'Guantes de trabajo · par','par',false,145,24,4],
+      [148,'Disco de corte 115 mm','un',false,85,0,0],
+      [149,'Azulejo azul · línea discontinuada','caja',false,510,12,0,false],
+      [150,'Sellador antiguo · línea discontinuada','un',false,390,5,0,false]
+    ];
+    // Milésimas para existencias y cantidades; centésimos para dinero.
+    const products = catalogSeed.map(([id,name,unit,fraction,price,physical,committed,active=true]) => ({
+      id, code: `PRD-${String(id).padStart(4,'0')}`, name, unit, fraction, price: Math.round(price*100),
+      physical: Math.round(physical*1000), committed: Math.round(committed*1000), active
+    }));
+    const productById = new Map(products.map(p => [p.id,p]));
+    const numberFormat = new Intl.NumberFormat('es-UY',{maximumFractionDigits:3});
+    const moneyFormat = new Intl.NumberFormat('es-UY',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const dateFormat = new Intl.DateTimeFormat('es-UY',{timeZone:'America/Montevideo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+
+    // 2. Estado efímero: no se utiliza almacenamiento del navegador ni servicios.
+    const state = {sales:[], activeId:null, nextSale:1, nextReceipt:1};
+    const selection = {saleId:null, query:'', sort:'name', direction:1, page:1, size:7, drafts:{}, errors:{}};
+    let cancelId = null;
+    let toastTimer;
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const money = cents => `UYU ${moneyFormat.format(cents/100)}`;
+    const quantity = thousandths => numberFormat.format(thousandths/1000);
+    const available = p => p.physical-p.committed;
+    const activeSale = () => state.sales.find(s=>s.id===state.activeId);
+    const selectorSale = () => state.sales.find(s=>s.id===selection.saleId && s.status==='preparing');
+    const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    const subtotal = line => Math.round(line.price*(parseQuantity(line.raw,productById.get(line.productId)).value || 0)/1000);
+    const total = sale => sale.lines.reduce((sum,line)=>sum+subtotal(line),0);
+    const totalLabel = sale => sale.lines.some(line=>parseQuantity(line.raw,productById.get(line.productId)).error) ? 'Por corregir' : money(total(sale));
+
+    // 3. Reglas mínimas de interacción. Se validan todas las líneas antes de alterar stock.
+    function parseQuantity(raw,product) {
+      const text = String(raw).trim().replace(',','.');
+      if (!/^\d+(?:\.\d+)?$/.test(text)) return {error:'Ingresá un número mayor a cero, sin separadores de miles.'};
+      const decimal = (text.split('.')[1] || '').replace(/0+$/,'');
+      if (decimal.length>3) return {error:'Se admiten hasta tres decimales.'};
+      if (!product.fraction && decimal) return {error:'Esta unidad solo admite cantidades enteras.'};
+      const value = Math.round(Number(text)*1000);
+      if (!Number.isSafeInteger(value) || value>1000000000) return {error:'Ingresá una cantidad de hasta 1.000.000.'};
+      if (value<=0) return {error:'La cantidad debe ser mayor que cero.'};
+      return {value};
+    }
+    function lineError(line) {
+      const p = productById.get(line.productId);
+      const parsed = parseQuantity(line.raw,p);
+      if (parsed.error) return parsed.error;
+      if (!p.active) return 'Este producto no está activo.';
+      if (parsed.value>available(p)) return `Disponibilidad insuficiente: ${quantity(available(p))} ${p.unit}. Reducí la cantidad.`;
+      return '';
+    }
+    function newSale() {
+      if (state.sales.length>=2) { notify('Límite de dos pestañas. Cancelá una venta o cerrá una confirmación para iniciar otra.'); return; }
+      const sale = {id:state.nextSale++,status:'preparing',lines:[],mode:'pickup',address:'',date:'',time:'',attempted:false,addressError:false};
+      state.sales.push(sale); state.activeId=sale.id;
+      render(); $('open-selector').focus();
+    }
+    function switchSale(id) {
+      if (!state.sales.some(s=>s.id===id)) return;
+      state.activeId=id; render(); $(`tab-${id}`).focus();
+    }
+    function removeLine(productId) {
+      const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+      const name=productById.get(productId).name;
+      sale.lines=sale.lines.filter(line=>line.productId!==productId);
+      sale.attempted=false;
+      render(); $('open-selector').focus(); notify(`${name}: eliminado de la venta.`);
+    }
+    function updateQuantity(input) {
+      const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+      const id=Number(input.dataset.quantity), line=sale.lines.find(l=>l.productId===id);
+      line.raw=input.value;
+      sale.attempted=false;
+      const error=lineError(line);
+      $(`line-error-${id}`).textContent=error;
+      input.setAttribute('aria-invalid',Boolean(error));
+      $(`subtotal-${id}`).textContent=parseQuantity(line.raw,productById.get(id)).error?'—':money(subtotal(line));
+      $('sale-total').textContent=totalLabel(sale);
+      $('total-note').textContent=totalLabel(sale)==='Por corregir'?'Corregí las cantidades para calcular el total.':'Precios del catálogo · Moneda: pesos uruguayos';
+      renderTabs(); updateValidationSummary();
+    }
+    function validationErrors(sale) {
+      const errors=[];
+      if (!sale.lines.length) errors.push('Agregá al menos un producto.');
+      if (sale.lines.some(line=>lineError(line))) errors.push('Revisá las cantidades y la disponibilidad indicadas en la tabla.');
+      if (sale.mode==='delivery' && !sale.address.trim()) errors.push('Ingresá la dirección de entrega.');
+      return errors;
+    }
+    function confirmSale() {
+      const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+      sale.attempted=true;
+      sale.addressError=sale.mode==='delivery' && !sale.address.trim();
+      if (validationErrors(sale).length) { render(); $('validation-summary').focus(); return; }
+      // Preparar el resultado completo antes de aplicar cambios a las existencias.
+      const changes=sale.lines.map(line=>{
+        const p=productById.get(line.productId), amount=parseQuantity(line.raw,p).value;
+        return {productId:p.id,amount,physicalBefore:p.physical,committedBefore:p.committed,
+          physicalAfter:p.physical-(sale.mode==='pickup'?amount:0),
+          committedAfter:p.committed+(sale.mode==='delivery'?amount:0)};
+      });
+      const receipt={code:`VTA-DEMO-${String(state.nextReceipt++).padStart(4,'0')}`,date:new Date(),total:total(sale),changes};
+      receipt.order=sale.mode==='delivery'?receipt.code.replace('VTA','PED'):null;
+      changes.forEach(change=>{ const p=productById.get(change.productId); p.physical=change.physicalAfter; p.committed=change.committedAfter; });
+      sale.receipt=receipt; sale.status='confirmed';
+      // Un cambio de disponibilidad no constituye un intento de confirmar la otra venta.
+      state.sales.filter(s=>s.status==='preparing').forEach(s=>{s.attempted=false;});
+      render(); $('confirmation-heading').focus();
+      notify(`${receipt.code}: venta confirmada. La pestaña permanece abierta.`);
+    }
+    function closeSale(id) {
+      state.sales=state.sales.filter(s=>s.id!==id);
+      if (state.activeId===id) state.activeId=state.sales[0]?.id ?? null;
+      render(); (activeSale()?$(`tab-${state.activeId}`):$('start-sale')).focus();
+    }
+    function requestCancel() {
+      const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+      cancelId=sale.id;
+      $('cancel-description').textContent=`Se descartarán los productos y datos de entrega de la Venta ${sale.id} (${totalLabel(sale)}). La otra venta, si existe, se conservará y las existencias no cambiarán.`;
+      $('cancel-dialog').showModal(); $('keep-sale').focus();
+    }
+    function notify(message) { clearTimeout(toastTimer); $('toast').textContent=message; toastTimer=setTimeout(()=>$('toast').textContent='',5500); }
+
+    // 4. Representación de la pantalla principal y las pestañas.
+    function renderTabs() {
+      $('tabs').innerHTML=state.sales.map(s=>`<button type="button" id="tab-${s.id}" class="tab" role="tab" aria-selected="${s.id===state.activeId}" aria-controls="sale-panel" tabindex="${s.id===state.activeId?0:-1}" data-tab="${s.id}"><strong>Venta ${s.id} · ${totalLabel(s)}</strong><small>${s.status==='confirmed'?'✓ Confirmada':'En preparación'}</small></button>`).join('');
+      $('new-sale').disabled=state.sales.length>=2;
+      $('new-sale').setAttribute('aria-describedby','limit');
+      $('limit').className=`limit${state.sales.length===2?' full':''}`;
+      $('limit').textContent=state.sales.length===2?'2 de 2 pestañas abiertas · Límite alcanzado. Cancelá una venta o cerrá una confirmación para iniciar otra.':`${state.sales.length} de 2 pestañas abiertas · Podés iniciar otra venta. Las confirmaciones también ocupan una pestaña.`;
+    }
+    function render() {
+      const sale=activeSale();
+      $('home').hidden=Boolean(sale); $('workspace').hidden=!sale;
+      $('page-title').textContent=sale?'Registrar venta':'Ventas';
+      $('breadcrumb-detail').textContent=sale?'Registrar venta':'Ventas';
+      $('page-intro').textContent=sale?'Cada pestaña conserva sus productos, cantidades y datos de entrega.':'Prepará ventas y alterná entre ellas sin perder la información.';
+      if (!sale) {
+        $('home').innerHTML=`<div class="home-grid"><section class="card"><p class="eyebrow">Preparación y confirmación</p><h2>Registrar venta</h2><p class="muted">Agregá productos, indicá cantidades y elegí cómo se entrega la mercadería.</p><button type="button" class="primary" id="start-sale">Registrar venta</button></section><section class="card"><p class="eyebrow">Un proceso sencillo</p><h2>Del catálogo a la venta</h2><ol class="steps"><li>Buscá y agregá varios productos desde el selector.</li><li>Revisá las cantidades y la modalidad de entrega.</li><li>Confirmá y comprobá el detalle de la operación.</li></ol></section></div><div class="notice"><strong>Hasta dos ventas abiertas a la vez</strong><p>Podés alternar entre ellas sin perder información. Una venta confirmada conserva su pestaña hasta que cierres la confirmación.</p></div>`;
+        $('sale-panel').innerHTML=''; return;
+      }
+      renderTabs(); $('sale-panel').setAttribute('aria-labelledby',`tab-${sale.id}`);
+      $('sale-panel').innerHTML=sale.status==='confirmed'?renderConfirmation(sale):renderPreparation(sale);
+    }
+    function saleRows(sale,readonly=false) {
+      return sale.lines.map(line=>{
+        const p=productById.get(line.productId), error=readonly?'':lineError(line);
+        return `<tr><td class="product-name"><strong>${esc(p.name)}</strong><small>${p.code}${readonly?'':` · Disponible: ${quantity(available(p))} ${p.unit}`}</small></td><td>${p.unit}</td><td class="${readonly?'num':'quantity-cell'}">${readonly?quantity(parseQuantity(line.raw,p).value):`<input class="qty" type="text" inputmode="decimal" maxlength="18" value="${esc(line.raw)}" data-quantity="${p.id}" aria-label="Cantidad de ${esc(p.name)}" aria-invalid="${Boolean(error)}" aria-describedby="line-error-${p.id}"><span id="line-error-${p.id}" class="row-error">${esc(error)}</span>`}</td><td class="num">${money(line.price)}</td><td id="subtotal-${p.id}" class="num">${parseQuantity(line.raw,p).error?'—':money(subtotal(line))}</td>${readonly?'':`<td><button type="button" class="remove danger" data-remove="${p.id}" aria-label="Eliminar ${esc(p.name)}">Eliminar</button></td>`}</tr>`;
+      }).join('');
+    }
+    function lineTable(sale,readonly=false) {
+      return `<div class="table-wrap"><table><caption class="sr-only">Productos de la Venta ${sale.id}</caption><thead><tr><th scope="col">Producto</th><th scope="col">Unidad</th><th scope="col" class="${readonly?'num':''}">Cantidad</th><th scope="col" class="num">Precio unitario</th><th scope="col" class="num">Subtotal</th>${readonly?'':'<th scope="col"><span class="sr-only">Acciones</span></th>'}</tr></thead><tbody>${saleRows(sale,readonly) || '<tr><td colspan="6" class="empty"><strong>Agregá un producto para comenzar</strong>Buscá en el catálogo y agregá todos los productos que necesites.</td></tr>'}</tbody></table></div>`;
+    }
+    function renderPreparation(sale) {
+      const errors=sale.attempted?validationErrors(sale):[];
+      const addressError=sale.addressError && sale.mode==='delivery' && !sale.address.trim();
+      return `<div id="validation-summary" class="error-box" role="alert" tabindex="-1" ${errors.length?'':'hidden'}>${errors.length?`<strong>No se pudo confirmar la venta.</strong> ${errors.map(esc).join(' ')}`:''}</div>
+        <div class="preparation-grid"><div class="preparation-main"><section class="card"><div class="section-head"><div><h2>Productos de la venta</h2><p class="help">Venta ${sale.id} · Editá las cantidades directamente en la tabla.</p></div><button type="button" id="open-selector" class="primary">+ Agregar productos</button></div>${lineTable(sale)}<p class="help">Cantidades sin separador de miles; coma o punto decimal. Hasta tres decimales en unidades fraccionables.</p></section>
+        <section class="card"><fieldset><legend>Modalidad de entrega</legend><label class="radio-option"><input type="radio" name="delivery-mode" value="pickup" ${sale.mode==='pickup'?'checked':''}>Retiro en el local</label><label class="radio-option"><input type="radio" name="delivery-mode" value="delivery" ${sale.mode==='delivery'?'checked':''}>Entrega a domicilio u obra</label></fieldset>
+          ${sale.mode==='delivery'?`<div class="delivery-fields"><div class="field"><label for="address">Dirección de entrega <span class="danger">*</span></label><input id="address" data-delivery="address" value="${esc(sale.address)}" maxlength="250" required autocomplete="off" placeholder="Calle, número y localidad (datos ficticios)" aria-invalid="${Boolean(addressError)}" aria-describedby="address-error"><span id="address-error" class="row-error">${addressError?'Ingresá una dirección de entrega.':''}</span></div><div class="field-pair"><div class="field"><label for="delivery-date">Fecha prevista (opcional)</label><input type="date" id="delivery-date" data-delivery="date" value="${esc(sale.date)}"></div><div class="field"><label for="delivery-time">Hora prevista (opcional)</label><input type="time" id="delivery-time" data-delivery="time" value="${esc(sale.time)}"></div></div><p class="help" style="margin:0">Al confirmar se generará un pedido pendiente ficticio.</p></div>`:'<p class="help">La mercadería se retira al confirmar la venta.</p>'}</section>
+          </div><aside class="card total-card"><span class="muted">Total de la venta</span><output id="sale-total" class="amount">${totalLabel(sale)}</output><p id="total-note" class="help">${totalLabel(sale)==='Por corregir'?'Corregí las cantidades para calcular el total.':'Precios del catálogo · Moneda: pesos uruguayos'}</p><button type="button" id="confirm-sale" class="primary">Confirmar venta</button><button type="button" id="cancel-sale" class="danger">Cancelar venta</button></aside></div><p class="help" style="margin-top:20px">La preparación no reserva mercadería. La disponibilidad se verifica nuevamente al confirmar.</p>`;
+    }
+    function updateValidationSummary() {
+      const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+      const errors=sale.attempted?validationErrors(sale):[];
+      $('validation-summary').hidden=!errors.length;
+      $('validation-summary').innerHTML=errors.length?`<strong>No se pudo confirmar la venta.</strong> ${errors.map(esc).join(' ')}`:'';
+    }
+    function displayPlannedDate(date) { if (!date) return 'Sin fecha prevista'; const [year,month,day]=date.split('-'); return `${day}/${month}/${year}`; }
+    function renderConfirmation(sale) {
+      const r=sale.receipt;
+      return `<div class="success"><h2 id="confirmation-heading" tabindex="-1">✓ Venta ${r.code} confirmada</h2><p>${sale.mode==='pickup'?'Se descontó la mercadería de las existencias físicas ficticias.':'Se generó un pedido pendiente ficticio. La mercadería quedó comprometida, sin modificar las existencias físicas.'}</p></div>
+        <section class="card"><div class="section-head"><h2>Detalle de la operación</h2><span class="badge">Confirmada · Solo lectura</span></div><dl class="confirmed-meta"><div><dt>Identificador ficticio</dt><dd>${r.code}</dd></div><div><dt>Fecha y hora · Uruguay</dt><dd>${dateFormat.format(r.date)}</dd></div><div><dt>Modalidad de entrega</dt><dd>${sale.mode==='pickup'?'Retiro en el local':'Entrega a domicilio u obra'}</dd></div>${sale.mode==='delivery'?`<div class="full-width"><dt>Dirección de entrega</dt><dd>${esc(sale.address)}</dd></div><div><dt>Entrega prevista</dt><dd>${displayPlannedDate(sale.date)} · ${sale.time?esc(sale.time):'Sin hora prevista'}</dd></div><div><dt>Pedido ficticio asociado</dt><dd>${r.order}</dd></div><div><dt>Estado del pedido</dt><dd><span class="badge low">Pendiente de entrega</span></dd></div>`:''}</dl>${lineTable(sale,true)}<div class="receipt-total"><span>Monto total registrado</span><strong>${money(r.total)}</strong></div><p class="help">Los precios aplicados y los datos de esta operación ya no se pueden modificar.</p></section>
+        <details class="stock-details notice"><summary>Ver actualización de existencias ficticias</summary>${r.changes.map(c=>{const p=productById.get(c.productId); return `<p><strong>${esc(p.name)}</strong> (${p.unit})<br>Físicas: ${quantity(c.physicalBefore)} → ${quantity(c.physicalAfter)} · Comprometidas: ${quantity(c.committedBefore)} → ${quantity(c.committedAfter)} · Disponibles: ${quantity(c.physicalBefore-c.committedBefore)} → ${quantity(c.physicalAfter-c.committedAfter)}</p>`;}).join('')}<p>Valores al momento de confirmar esta venta.</p></details>
+        <div class="closing-actions"><button type="button" id="close-confirmation" class="primary">Cerrar confirmación</button><p class="help">Libera esta pestaña. Las existencias simuladas se conservan hasta recargar la página.</p></div>`;
+    }
+
+    // 5. Selector: catálogo paginado y resumen independiente de la búsqueda.
+    function openSelector() {
+      const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+      Object.assign(selection,{saleId:sale.id,query:'',sort:'name',direction:1,page:1,drafts:{},errors:{}});
+      $('search').value=''; $('selector-status').textContent='';
+      renderCatalog(); renderBasket(); $('selector').showModal(); $('search').focus();
+    }
+    function closeSelector() {
+      $('selector').close(); selection.saleId=null;
+      render(); $('open-selector')?.focus();
+    }
+    function matchingProducts() {
+      const query=normalize(selection.query);
+      return products.filter(p=>p.active && (!query || normalize(`${p.name} ${p.code} ${p.id}`).includes(query))).sort((a,b)=>{
+        const av=selection.sort==='available'?available(a):a[selection.sort];
+        const bv=selection.sort==='available'?available(b):b[selection.sort];
+        return selection.direction*(typeof av==='string'?av.localeCompare(bv,'es'):av-bv) || a.id-b.id;
+      });
+    }
+    function sortHeading(key,label,className='') {
+      const selected=selection.sort===key;
+      return `<th scope="col" class="${className}" aria-sort="${selected?(selection.direction===1?'ascending':'descending'):'none'}"><button type="button" class="sort" data-sort="${key}" aria-label="Ordenar por ${label}${selected && selection.direction===1?' descendente':' ascendente'}">${label} ${selected?(selection.direction===1?'▲':'▼'):'↕'}</button></th>`;
+    }
+    function renderCatalog() {
+      const sale=selectorSale(); if (!sale) return;
+      const matches=matchingProducts(), pages=Math.max(1,Math.ceil(matches.length/selection.size));
+      selection.page=Math.min(selection.page,pages);
+      $('catalog-head').innerHTML=`<tr>${sortHeading('id','ID')}${sortHeading('name','Producto')}<th scope="col">Unidad</th>${sortHeading('price','Precio','num')}${sortHeading('available','Disponible','num')}<th scope="col">Cantidad</th><th scope="col"><span class="sr-only">Agregar</span></th></tr>`;
+      $('catalog-body').innerHTML=matches.slice((selection.page-1)*selection.size,selection.page*selection.size).map(p=>{
+        const line=sale.lines.find(l=>l.productId===p.id), stock=available(p), error=selection.errors[p.id] || '';
+        const already=line?(parseQuantity(line.raw,p).error?'Cantidad por corregir':`${quantity(parseQuantity(line.raw,p).value)} ${p.unit} en esta venta`):'';
+        return `<tr><td class="help">${p.code}</td><td class="product-name"><strong>${esc(p.name)}</strong><small>${p.fraction?'Admite fracciones':'Solo enteros'}</small>${line?`<small class="added">✓ ${already}</small>`:''}</td><td>${p.unit}</td><td class="num">${money(p.price)}</td><td class="num"><span class="badge ${stock<=0?'zero':stock<=2000?'low':''}" title="Físicas: ${quantity(p.physical)} · Comprometidas: ${quantity(p.committed)}">${quantity(stock)}</span>${stock<=0?'<small style="display:block;margin-top:5px">Sin stock</small>':''}</td><td><input class="qty" type="text" inputmode="decimal" maxlength="18" data-catalog-quantity="${p.id}" value="${esc(selection.drafts[p.id] ?? '1')}" aria-label="Cantidad para agregar de ${esc(p.name)}" aria-invalid="${Boolean(error)}" aria-describedby="catalog-error-${p.id}" ${stock<=0?'disabled':''}><span id="catalog-error-${p.id}" class="row-error">${esc(error)}</span></td><td><button type="button" data-add="${p.id}" aria-label="Agregar ${esc(p.name)}" ${stock<=0?'disabled':''}>Agregar</button></td></tr>`;
+      }).join('') || '<tr><td colspan="7" class="empty"><strong>No se encontraron productos</strong>Probá con otro nombre o identificador. Los productos agregados se conservan en el resumen.</td></tr>';
+      $('pagination').innerHTML=`<span role="status">${matches.length} ${matches.length===1?'producto activo':'productos activos'}</span><div><button type="button" data-page="${selection.page-1}" ${selection.page<=1?'disabled':''}>Anterior</button><span>Página ${selection.page} de ${pages}</span><button type="button" data-page="${selection.page+1}" ${selection.page>=pages?'disabled':''}>Siguiente</button></div>`;
+    }
+    function renderBasket() {
+      const sale=selectorSale(); if (!sale) return;
+      $('basket-title').textContent=`En esta venta · Venta ${sale.id}`;
+      $('basket-count').textContent=`${sale.lines.length} ${sale.lines.length===1?'producto agregado':'productos agregados'}`;
+      $('basket-items').innerHTML=sale.lines.map(line=>{const p=productById.get(line.productId), parsed=parseQuantity(line.raw,p);return `<div class="basket-line"><strong>${esc(p.name)}</strong><div><span>${parsed.error?'Por corregir':`${quantity(parsed.value)} ${p.unit}`}</span><span>${parsed.error?'—':money(subtotal(line))}</span></div>${lineError(line)?`<span class="row-error">${esc(lineError(line))}</span>`:''}</div>`;}).join('') || '<p class="help">Todavía no agregaste productos. Aparecerán aquí aunque cambies la búsqueda o la página.</p>';
+      $('basket-total').textContent=totalLabel(sale);
+    }
+    function addProduct(id) {
+      const sale=selectorSale(), p=productById.get(id); if (!sale || !p?.active) return;
+      const parsed=parseQuantity(selection.drafts[id] ?? '1',p), existing=sale.lines.find(l=>l.productId===id);
+      const previous=existing?parseQuantity(existing.raw,p):{value:0};
+      let error=parsed.error || (previous.error?'Corregí primero la cantidad de este producto en la tabla de la venta.':'');
+      const amount=(parsed.value || 0)+(previous.value || 0);
+      if (!error && amount>available(p)) error=`Disponible: ${quantity(available(p))} ${p.unit}. Ya tenés ${quantity(previous.value)} ${p.unit} en esta venta.`;
+      if (error) {
+        selection.errors[id]=error;
+        const input=document.querySelector(`[data-catalog-quantity="${id}"]`);
+        $(`catalog-error-${id}`).textContent=error; input.setAttribute('aria-invalid','true'); input.focus();
+        $('selector-status').textContent=`No se agregó ${p.name}. ${error}`; return;
+      }
+      if (existing) existing.raw=String(amount/1000).replace('.',',');
+      else sale.lines.push({productId:id,raw:String(parsed.value/1000).replace('.',','),price:p.price});
+      delete selection.errors[id]; selection.drafts[id]='1';
+      sale.attempted=false;
+      // Mantener también la tabla y las pestañas del fondo al día, sin cerrar el modal.
+      render();
+      renderCatalog(); renderBasket();
+      document.querySelector(`[data-add="${id}"]`)?.focus();
+      $('selector-status').textContent=`Agregado: ${p.name} · ${quantity(parsed.value)} ${p.unit}. En la venta: ${quantity(amount)} ${p.unit}. Total: ${totalLabel(sale)}.`;
+    }
+
+    // 6. Eventos y teclado. Mismo ciclo de foco que el selector de movimientos.
+    function keepDialogFocus(event) {
+      if (event.key!=='Tab') return;
+      const controls=[...event.currentTarget.querySelectorAll('button, input, select, [tabindex="0"]')]
+        .filter(element=>!element.disabled && element.getClientRects().length);
+      const first=controls[0], last=controls.at(-1);
+      if (event.shiftKey && document.activeElement===first) {event.preventDefault();last?.focus();}
+      else if (!event.shiftKey && document.activeElement===last) {event.preventDefault();first?.focus();}
+    }
+    $('selector').addEventListener('keydown',keepDialogFocus);
+    $('cancel-dialog').addEventListener('keydown',keepDialogFocus);
+    document.addEventListener('click',event=>{
+      const button=event.target.closest('button'); if (!button || button.disabled) return;
+      if (button.dataset.tab) return switchSale(Number(button.dataset.tab));
+      if (button.dataset.remove) return removeLine(Number(button.dataset.remove));
+      if (button.dataset.add) return addProduct(Number(button.dataset.add));
+      if (button.dataset.sort) {
+        const key=button.dataset.sort;
+        selection.direction=selection.sort===key?-selection.direction:1; selection.sort=key; selection.page=1;
+        renderCatalog(); document.querySelector(`[data-sort="${key}"]`).focus(); return;
+      }
+      if (button.dataset.page) {
+        selection.page=Number(button.dataset.page); renderCatalog();
+        document.querySelector('.catalog-scroll').scrollTop=0; document.querySelector('.catalog-scroll').focus(); return;
+      }
+      const actions={
+        'start-sale':newSale,'new-sale':newSale,'open-selector':openSelector,'close-selector':closeSelector,
+        'confirm-sale':confirmSale,'cancel-sale':requestCancel,
+        'keep-sale':()=>{ $('cancel-dialog').close(); cancelId=null; $('cancel-sale')?.focus(); },
+        'discard-sale':()=>{const id=cancelId; $('cancel-dialog').close(); cancelId=null; if(state.sales.find(s=>s.id===id)?.status==='preparing'){closeSale(id);notify(`Venta ${id} cancelada. Las existencias no cambiaron.`);}},
+        'close-confirmation':()=>{const sale=activeSale();if(sale?.status==='confirmed'){closeSale(sale.id);notify('Confirmación cerrada. Hay espacio para una nueva venta.');}},
+        'menu-sales':()=>{render(); $('page-title').scrollIntoView({block:'start'});}
+      };
+      actions[button.id]?.();
+    });
+    document.addEventListener('input',event=>{
+      const input=event.target;
+      if (input.dataset.quantity) return updateQuantity(input);
+      if (input.dataset.catalogQuantity) {selection.drafts[input.dataset.catalogQuantity]=input.value;delete selection.errors[input.dataset.catalogQuantity]; input.setAttribute('aria-invalid','false'); $(`catalog-error-${input.dataset.catalogQuantity}`).textContent='';}
+      if (input.dataset.delivery) {
+        const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+        sale[input.dataset.delivery]=input.value;
+        // El aviso general describe solo el intento realizado, no futuras ediciones.
+        sale.attempted=false;
+        if(input.id==='address') {sale.addressError=sale.addressError && !sale.address.trim();input.setAttribute('aria-invalid',sale.addressError);$('address-error').textContent=sale.addressError?'Ingresá una dirección de entrega.':'';}
+        updateValidationSummary();
+      }
+    });
+    document.addEventListener('change',event=>{
+      if(event.target.name==='delivery-mode') {
+        const sale=activeSale(); if (!sale || sale.status!=='preparing') return;
+        sale.mode=event.target.value; sale.attempted=false; sale.addressError=false;
+        render(); document.querySelector(`input[name="delivery-mode"][value="${sale.mode}"]`).focus();
+      }
+    });
+    $('search-form').addEventListener('submit',event=>{event.preventDefault();selection.query=$('search').value.trim();selection.page=1;renderCatalog();});
+    $('search').addEventListener('input',()=>{if(!$('search').value){selection.query='';selection.page=1;renderCatalog();}});
+    $('selector').addEventListener('cancel',event=>{event.preventDefault();closeSelector();});
+    $('cancel-dialog').addEventListener('cancel',event=>{event.preventDefault();$('cancel-dialog').close();cancelId=null;$('cancel-sale')?.focus();});
+    $('tabs').addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault(); const index=state.sales.findIndex(s=>s.id===state.activeId);
+      const next=event.key==='Home'?0:event.key==='End'?state.sales.length-1:(index+(event.key==='ArrowRight'?1:-1)+state.sales.length)%state.sales.length;
+      switchSale(state.sales[next].id);
+    });
+    $('selector').addEventListener('keydown',event=>{if(event.key==='Enter' && event.target.dataset.catalogQuantity){event.preventDefault();addProduct(Number(event.target.dataset.catalogQuantity));}});
+    window.addEventListener('beforeunload',event=>{if(state.sales.some(s=>s.status==='preparing')){event.preventDefault();event.returnValue='';}});
+    render();
+  </script>
+</body>
+</html>
+
